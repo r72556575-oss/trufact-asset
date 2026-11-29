@@ -15,7 +15,7 @@ Channel rules (from the owner's audit, 2026-11-26):
 """
 import os, json, time, asyncio, re, datetime
 import numpy as np
-import generate, atlas
+import generate, empire_video as atlas
 
 OUT = generate.OUT
 log = generate.log
@@ -63,7 +63,7 @@ async def _yt(c, method, url, qs=None, body=None):
 _orig_gemini_text = generate.gemini_text
 def gemini_text(body):
     try:
-        if body["contents"][0]["parts"][0]["text"].startswith("You write a 45-second"):
+        if body["contents"][0]["parts"][0]["text"].startswith("You write a 60-second"):
             hooks = [t.get("hook") for t in generate.load_history().get("topics", [])[-8:] if t.get("hook")]
             extra = ("\n\nEXTRA CHANNEL RULES (mandatory, they override anything above):\n"
                      "- TITLE: fully in Devanagari Hindi (names of people and places written in Devanagari), exactly ONE emoji, a direct question that ends with '?', max 60 characters.\n"
@@ -104,7 +104,7 @@ def _edit(s):
               "1. TITLE: fully in Devanagari Hindi (names transliterated into Devanagari), exactly ONE emoji, a direct question ending with '?', max 60 characters, does not reveal the trick. Return the old title unchanged if it already complies.\n"
               "2. HOOK (beat 1): a direct question or a shocking fact, max 12 Hindi words; it must NEVER start with a greeting or with 'आज हम', 'आज मैं', 'दोस्तों', 'नमस्कार', 'क्या आप जानते हैं'. Change it only if it breaks this.\n"
               "3. FACT CHECK: compare every claim (names, dates, numbers, places, who did what) of every beat with the source text. If a claim is NOT in the source, is contradicted by it, or the source calls it a legend/tradition/uncertain, "
-              "rewrite that beat so it is correct, or hedge it with 'कहा जाता है'. A rewritten beat has 8-17 Hindi words (all numbers and years written as Hindi words) and a faithful English translation (max 14 words, digits allowed).\n"
+              "rewrite that beat so it is correct, or hedge it with 'कहा जाता है'. A rewritten beat has 15-24 Hindi words (all numbers and years written as Hindi words) and a faithful English translation (max 22 words, digits allowed).\n"
               "4. DESCRIPTION: 2-3 Hindi sentences that tease the story and end with a question asking viewers to comment, then 5 hashtags including #Shorts; no claim that is not in the source. Return it unchanged if it complies.\n"
               "Be conservative: change as little as possible.")
     try:
@@ -122,7 +122,7 @@ def _edit(s):
     for b in ed.get("beats") or []:
         try:
             n = int(b["n"]); h = b["hindi"].strip(); e = b["english"].strip()
-            if 1 <= n <= len(s["beats"]) and DEV.search(h) and 4 <= len(h.split()) <= 22 and e and len(e.split()) <= 20 and not (n == 1 and h.startswith(BANNED_OPENERS)):
+            if 1 <= n <= len(s["beats"]) and DEV.search(h) and 4 <= len(h.split()) <= 30 and e and len(e.split()) <= 26 and not (n == 1 and h.startswith(BANNED_OPENERS)):
                 s["beats"][n - 1] = {"hindi": h, "english": e}; changed.append("beat%d" % n)
         except Exception:
             continue

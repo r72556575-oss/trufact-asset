@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """TruFact daily Short generator.
 
-Hindi boy voice (Gemini TTS) + English captions + the "Low-Poly Atlas" 3D style (Three.js map, routes that draw themselves,
-synthesized sound score), ~45 s vertical video, scheduled on YouTube for 07:00 IST.
+Hindi boy voice (Gemini TTS) + English captions + the "Empire" 2D style (TechCM engine: animated parchment history map, campaign arrows,
+illustrated scenes, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 07:00 IST.
 Runs on GitHub Actions (see .github/workflows/daily.yml). Nothing needs to be typed by a human.
 """
 import os, sys, json, math, base64, time, random, wave, subprocess, datetime, re, asyncio
 import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-import atlas
+import empire_video as atlas          # Empire-style animated parchment map engine (empire_engine/)
 
 # ----------------------------------------------------------------------------- config
 SR = 24000
@@ -22,7 +22,7 @@ TEXT_MODELS = [os.environ.get("GEMINI_TEXT_MODEL", "gemini-flash-latest"), "gemi
 TTS_MODELS = [os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview"), "gemini-2.5-flash-preview-tts"]
 IMG_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
-TARGET_SEC = float(os.environ.get("TARGET_SEC", "45"))
+TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
 PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 7, 0
 CHANNEL = "TruFact"
 # The owner's chosen story type: how the weaker side won a war with a clever trick ("jugaad") in olden times.
@@ -204,7 +204,7 @@ def make_script(hist):
     LEARN = learn
     region = "Indian history (India's kings, commanders and soldiers)" if cat == "Indian history" else "world history (any country)"
     ctx = (f"CHANNEL DATA (for tone and audience only):\n{profile}\n\n") if profile else ""
-    ask = (f"You choose the next 45-second YouTube Shorts story for a Hindi channel.\n{ctx}"
+    ask = (f"You choose the next 60-second YouTube Shorts story for a Hindi channel.\n{ctx}"
            f"MANDATORY STORY TYPE: {STORY_BRIEF}.\n"
            f"Today's region: {region}.\n"
            + (f"LEARNINGS FROM THE CHANNEL'S REAL NUMBERS (follow them when choosing): {learn}\n" if learn else "")
@@ -233,7 +233,7 @@ def make_script(hist):
     if not extract: raise RuntimeError("no usable Wikipedia topic found")
     research = f"Wikipedia article '{title}':\n{extract[:7500]}"
     log("topic:", title, "| extract chars:", len(extract))
-    prompt = f"""You write a 45-second YouTube Short for the channel {CHANNEL}: a gripping true history story built around a ROUTE (a march, journey, voyage, escape or campaign across real places), told the way a history atlas would: where it started, the named places along the way with dates, the key obstacle, the clever move or turning point, and where it ended. It will be shown as a 3D low-poly MAP: a line draws itself from place to place, a red arrow marches along it, name tags and dates pop up, and a counter adds up one number. Use real dates, place names and distances (say 'about' for estimates); never invent numbers.
+    prompt = f"""You write a 60-second YouTube Short for the channel {CHANNEL}: a gripping true history story built around a ROUTE (a march, journey, voyage, escape or campaign across real places), told the way a history atlas would: where it started, the named places along the way with dates, the key obstacle, the clever move or turning point, and where it ended. It will be shown as an animated parchment history MAP in the style of the Ottoman-Empire history videos: a red campaign arrow draws itself from place to place with a rider or ship at its tip, city names pop up, a year plate rolls, crossed swords slam down at the battle or goal, and two illustrated scenes (the danger and the clever move, then the victory) are cut in between the map shots. Use real dates, place names and distances (say 'about' for estimates); never invent numbers.
 Use ONLY facts that are stated in this source text (do not add outside facts). The only exception: the approximate latitude and longitude of the named real places, which you give from general geographic knowledge:
 {research}
 
@@ -249,6 +249,12 @@ Return JSON with this exact shape:
   "route": [ {{"name": "<real place, English, max 14 chars>", "lat": 0.0, "lon": 0.0, "date": "<real date or year of arriving there, max 14 chars, or empty>"}} ],
   "extra": [ ],
   "arrow_label": "<UPPER CASE, max 22 chars, who or what marches, with a number if the source gives one, e.g. 37 ELEPHANTS>",
+  "trick_label": "<UPPER CASE English, max 24 chars, the clever move or turning point, e.g. FIRE AND VINEGAR; empty string if the story has no trick>",
+  "year_from": <integer: the year the story starts, BC years negative, e.g. -218>, "year_to": <integer: the year it ends>,
+  "battle": {{"name": "<UPPER CASE English place or battle name, max 14 chars>", "lat": 0.0, "lon": 0.0}},
+  "hero_role": "<who the story follows, exactly one of: soldier archer knight king queen sultan janissary mughal maratha rajput chola british mongol merchant scholar peasant>",
+  "foe_role": "<the opposing side, one of the same list>",
+  "mood": "<one of: day dawn dusk night storm>", "setting": "<background skyline, one of: ottoman mughal temple europe town>", "marcher": "<what travels along the route: horse (army or rider), ship (voyage) or banner (walking march)>",
   "counter": {{"value": 0, "unit": "<km|days|soldiers|ships|miles>", "label": "<UPPER CASE English, max 26 chars, what the number counts, e.g. MARCH TO ITALY>", "about": true}},
   "take_lines": ["<English takeaway line 1, max 16 chars>", "<English takeaway line 2, max 16 chars, last word is the punch>"],
   "beats": [ {{"hindi": "...", "english": "..."}} ]}}
@@ -258,10 +264,10 @@ Rules:
 - "counter": ONE number that the source states (distance, days, soldiers or ships) as a plain number, with "about" true if the source says about or approximately.
 - HOOK (beat 1, the first two seconds): open with the most shocking fact, the impossible odds, or a direct question, in at most 12 Hindi words. Never a greeting, never background first. Style example: तेरह नावें... और सामने एक सौ तैंतीस! फिर भी जीत किसकी हुई?
 - SUSPENSE BUILD-UP: beats 2 and 3 raise the stakes and the question "how can they possibly win?" and beat 3 ends on a mini-cliffhanger; hold the trick back until beat 4; beat 5 shows it working step by step; beat 6 is the payoff and says the counter number out loud; beat 7 calls back to the hook. Every beat should end on something that makes the viewer need the next sentence.
-- MAP TIMING: the route starts drawing in beat 2 and reaches the destination at the end of beat 5, so beats 2 to 5 must name the places of the route in the same order as "route". Beat 6 must say the counter number. Beat 7 is the lesson and matches take_lines.
+- MAP TIMING: beats 1-2 show the map and the start of the route; beats 3-4 are an illustrated scene (the danger, then the clever move); beats 5-6 are the map again with the march along the rest of the route (beat 5 names the later places of \"route\" in order) and the battle or arrival (beat 6 must say the counter number aloud); beat 7 is an illustrated victory scene with the lesson and matches take_lines.
 - Exactly 7 beats = 7 short sentences, told as a gripping story: 1 hook with the impossible odds, 2 who/where/when, 3 the danger or problem, 4 the clever move or turning point (the key reveal), 5 how the trick worked, 6 the result with the number, 7 a punchy closing line about the lesson. Name the people and the place. If a detail is only legend, say 'कहा जाता है'. Be neutral and respectful to every community, no hatred, no gore.
-- "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari (क्विकलाइम). 8-17 words per beat; total 110-125 Hindi words. No emojis.
-- "english": a faithful, natural English translation of that beat for captions, max 14 words, numbers as digits.
+- "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari (क्विकलाइम). 15-24 words per beat; total 145-165 Hindi words in all (the narration must fill about 60 seconds). No emojis.
+- "english": a faithful, natural English translation of that beat for captions, max 22 words, numbers as digits.
 - Be accurate. Never invent facts that are not in the source text."""
     last = None
     for attempt in range(3):
@@ -276,7 +282,9 @@ Rules:
             s.setdefault("extra", []); s["extra"] = [e for e in s["extra"] if isinstance(e, dict) and len(e.get("points", [])) >= 2 and all(isinstance(q.get("lat"), (int, float)) and isinstance(q.get("lon"), (int, float)) for q in e["points"])][:2]
             c = s["counter"]; assert float(c["value"]) > 0 and c.get("unit") and c.get("label")
             assert len(s["title_lines"]) == 2 and len(s["take_lines"]) == 2 and s.get("date_chip")
-            s.setdefault("arrow_label", ""); s["seed"] = today.toordinal() % 1000
+            s.setdefault("arrow_label", ""); s.setdefault("trick_label", ""); s["seed"] = today.toordinal() % 1000
+            for k_, d_ in (("hero_role", "soldier"), ("foe_role", "soldier"), ("mood", "dusk"), ("setting", "town"), ("marcher", "horse")): s.setdefault(k_, d_)
+            s["battle"] = s["battle"] if isinstance(s.get("battle"), dict) else {}
             assert re.search(r"[\u0900-\u097F]", s["beats"][0]["hindi"])
             s["wiki"] = title
             return s
@@ -294,6 +302,7 @@ def offline_script():
             "route": [{"name": "CARTHAGO NOVA", "lat": 37.6, "lon": -0.98, "date": "218 BC"}, {"name": "EBRO", "lat": 41.0, "lon": 0.85, "date": "218 BC"}, {"name": "RHONE", "lat": 43.9, "lon": 4.7, "date": "AUTUMN 218 BC"},
                       {"name": "ALPS", "lat": 45.1, "lon": 6.9, "date": "OCT 218 BC"}, {"name": "ITALY", "lat": 45.07, "lon": 7.69, "date": "NOV 218 BC"}], "extra": [],
             "counter": {"value": 1500, "unit": "km", "label": "MARCH TO ITALY", "about": True}, "take_lines": ["Courage beats", "the odds."],
+            "trick_label": "FIRE AND VINEGAR", "year_from": -218, "year_to": -218, "battle": {"name": "ITALY", "lat": 45.07, "lon": 7.69}, "hero_role": "soldier", "foe_role": "soldier", "mood": "dusk", "setting": "europe", "marcher": "horse",
             "beats": [{"hindi": h, "english": e} for h, e in zip(H7, E7)], "wiki": "Hannibal's crossing of the Alps"}
 
 def read_wav(path):
@@ -454,7 +463,7 @@ def main():
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(OUT, "_a.wav"), "-filter:a", f"atempo={f:.3f}", "-ar", str(SR), os.path.join(OUT, "_b.wav")], check=True)
             segs[i], _ = read_wav(os.path.join(OUT, "_b.wav"))
         speech_sec = [len(s) / SR for s in segs]; total_speech = sum(speech_sec) + pad * len(segs)
-    tail = max(0.8, min(3.5, TARGET_SEC - total_speech))        # hold the brand card so the video lands near 45 s
+    tail = max(0.8, min(3.5, TARGET_SEC - total_speech))        # hold the brand card so the video lands near 60 s
     starts, durs, t = [], [], 0.0
     for i, sp in enumerate(speech_sec):
         d = sp + pad + (tail if i == len(segs) - 1 else 0.0); starts.append(t); durs.append(d); t += d
