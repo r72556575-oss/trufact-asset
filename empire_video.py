@@ -269,7 +269,8 @@ def write_ass(story, path):
 def compose_vertical(story, silent, audio, out_mp4, work, log=print):
     from techcm import core
     fonts = core.unpack("fonts")
-    work = Path(work); ass = work / "captions.ass"; write_ass(story, ass)
+    work = Path(work).resolve(); silent = Path(silent).resolve(); audio = Path(audio).resolve()      # cwd changes below, so every path must be absolute
+    ass = work / "captions.ass"; write_ass(story, ass)
     fc = ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=32:3,eq=brightness=-0.12:saturation=0.9[bg];"
           "[b]scale=1080:608:flags=lanczos[fg];[bg][fg]overlay=0:656[v0];"
           f"[v0]ass=captions.ass:fontsdir={fonts}[v]")
