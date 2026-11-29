@@ -1,150 +1,147 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "weak_videos": [
   {
    "title": "78 लोग और ब्रिटिश साम्राज्य की हार? 😱",
    "views": 8,
    "likely_reasons": [
-    "Audience quickly realizes it is the textbook Dandi March story, leading to instant swiping.",
-    "Hook asks an abstract rhetorical question rather than presenting a gripping visual or unknown conflict.",
-    "No custom thumbnail set; published during an over-saturated 7 AM slot without an organic breakout factor."
+    "Textbook history topic (Dandi March) disguised with an abstract hook that lacks emotional urgency or novelty.",
+    "Opening hook script uses an uninspired rhetorical question ('Can just 78 people alone shake...'), triggering quick swipe-aways.",
+    "No custom thumbnail and lack of relatable modern framing."
    ]
   },
   {
    "title": "क्या बिल्लियों ने पूरी जंग जितवा दी थी? 🐱",
    "views": 13,
    "likely_reasons": [
-    "Topic (Battle of Pelusium) is too niche and bizarre without immediate visual context to hook a broad Hindi audience.",
-    "Title reads like casual trivia rather than high-stakes drama.",
-    "Lack of custom thumbnail leaves an unappealing auto-generated frame."
+    "Topic feels like trivial trivia rather than high-stakes drama; cat emoji dilutes the seriousness of a war story.",
+    "Zero geographic or cultural anchor for an Indian audience.",
+    "No custom thumbnail to visually explain or validate the bizarre premise."
    ]
   },
   {
    "title": "तेरह जहाज़ बनाम एक सौ तैंतीस! एडमिरल यी ने जंग कैसे जीती? 🌊",
    "views": 22,
    "likely_reasons": [
-    "Foreign history (Admiral Yi / 16th century Korea) has low innate resonance with the core Hindi demographic.",
-    "Devanagari numeral spelling ('तेरह', 'एक सौ तैंतीस') slows down title readability on mobile screens.",
-    "Pacing resembles a textbook history lesson instead of an adrenaline-fueled war survival narrative."
+    "Admiral Yi / 16th-century Korean naval history has virtually zero baseline affinity with Indian Hindi Shorts viewers.",
+    "Spelled-out Hindi numbers ('तेरह', 'एक सौ तैंतीस') in title reduce scan-speed and cognitive punch compared to digits ('13 vs 133')."
+   ]
+  },
+  {
+   "title": "26 साल के सेनापति ने कैसे हिला दिया पूरा साम्राज्य? 😱",
+   "views": 24,
+   "likely_reasons": [
+    "Overly vague clickbait without naming Hannibal, Rome, or the Alps; audience doesn't know who or why they should care.",
+    "Hook script ('How could an empire be invaded without any naval power?') sounds like an academic exam question."
    ]
   },
   {
    "title": "चोल साम्राज्य ने गंगा को कैसे जीता? 🚩",
-   "views": 24,
+   "views": 25,
    "likely_reasons": [
-    "Script relies on dry chronological listing ('In 1019 AD...', 'General Araiyan...', 'Sakkarakkottam...') instead of narrative tension.",
-    "Zero likes/engagement in the initial test batch triggered an immediate algorithmic halt.",
-    "The opening hook ('Can a South Indian king...') sounds like a board exam essay prompt rather than a high-octane Short."
-   ]
-  },
-  {
-   "title": "सबसे तेज़ मुक्का मारने वाला जीव कौन सा है? 🦐",
-   "views": 24,
-   "likely_reasons": [
-    "Mantis shrimp trivia is heavily saturated on YouTube Shorts.",
-    "Fails to tie into relatable stakes or shocking comparisons (e.g., bullet speed, breaking glass aquariums).",
-    "Missing custom thumbnail."
+    "Hook ('Can a South Indian king conquer the Ganges...') sounds like dry textbook narration rather than an epic clash.",
+    "Script lists dense historical names and obscure base locations ('Dharmapala', 'Sakkarakkottam') within 45 seconds, overloading listeners."
    ]
   },
   {
    "title": "पौधे धूप से अपना खाना कैसे बनाते हैं? 🌱",
    "views": 28,
    "likely_reasons": [
-    "Elementary school biology syllabus topic (photosynthesis) that elicits zero curiosity or urgency.",
-    "Sounds like an educational tutorial rather than an entertaining mystery or revelation."
+    "Basic 5th-grade science topic (photosynthesis) presented with zero mystery, intrigue, or real-world stakes.",
+    "Mismatch with the channel's core audience, which engages primarily with power, military, geopolitics, and wealth."
    ]
   },
   {
    "title": "रोमन कंक्रीट अपनी दरारें खुद कैसे भर लेता है? 🏛️",
    "views": 29,
    "likely_reasons": [
-    "Architectural material science appeals to a very narrow subset of viewers.",
-    "Opening failed to establish why an Indian viewer in 2026 should care about ancient Roman mortar."
+    "Niche civil engineering topic with low mass appeal.",
+    "Title framed purely as an explanatory query rather than a shocking fact or active conflict."
    ]
   },
   {
    "title": "सिर्फ़ इक्कीस हज़ार रुपये से टाटा साम्राज्य कैसे बना? 🏭",
    "views": 58,
    "likely_reasons": [
-    "Despite Tata being a strong brand, the hook and execution were too flat to compete with dominant business breakdowns.",
-    "Published at 12 PM (noon) which historically yields TruFact's lowest initial velocity."
+    "Despite 63 days online, title lacks dramatic tension or conflict (e.g., struggles against British monopoly).",
+    "Over-saturated business story retold without a fresh, contrarian angle."
    ]
   },
   {
    "title": "मिट्टी की दीवार ने मुग़ल सेना को कैसे रोका? 🧱",
    "views": 59,
    "likely_reasons": [
-    "Vague premise ('mud wall') without establishing the legendary scale of Bharatpur fort or the British/Mughal clash.",
-    "Missing high-contrast thumbnail to explain the impossible military defense visually."
+    "Title obscures the historical hero and battle (Bharatpur / Lohagarh Fort), removing emotional pride anchors.",
+    "Lacks visual thumb-stop context."
    ]
   },
   {
    "title": "बुर्ज ख़लीफ़ा का नाम क्यों बदला गया? 🏙️",
    "views": 76,
    "likely_reasons": [
-    "Burj Khalifa debt bailout trivia is widely known and over-covered.",
-    "Title poses a mild question rather than teasing a dramatic financial collapse or secret royal deal."
+    "Passive question with a simple factual answer that does not generate debate or deep curiosity.",
+    "No suspenseful buildup visible in the title."
    ]
   },
   {
    "title": "कोलाचेल में स्थानीय गोताखोरों ने डच नौसेना को कैसे हराया? ⚓",
    "views": 80,
    "likely_reasons": [
-    "Obscure colonial battle with weak name-recognition in the title hook.",
-    "No visual thumbnail clue to convey the David vs. Goliath maritime clash."
+    "Under-marketed epic Indian victory; title uses heavy, slow-reading phrasing ('स्थानीय गोताखोरों ने डच नौसेना को').",
+    "Pacing and clarity lost due to overly regional, unfamiliar battle context."
    ]
   }
  ],
  "what_works": [
-  "Geopolitics, Indian Pride, and Global Ranking: 'Top 5 Powerful Countries' (3456 views), 'Highest-Earning Cities' (3517 views), and 'Mystery of the 1962 War' (2618 views) drive the highest traffic.",
-  "Curiosity-inducing comparisons and conflict: 'India vs China', 'US vs North Korea', and 'War Fought Over One Pig' sustain view counts above 1500.",
-  "Consistent Custom Thumbnails: Out of the top 7 videos, 6 utilized custom thumbnails; 10 of the bottom 12 videos completely lacked custom thumbnails.",
-  "Bilingual & English-script titles: Titles with clean English casing or Hinglish blend perform far above pure Devanagari script for algorithmic reach and rapid skimming."
+  "High-Stakes Geopolitical & National Power Comparisons: Top performers focus on global standing, Indian capability, and defense (e.g., 'India's Highest-Earning Cities' - 3,517 views; 'Top 5 Powerful Desh' - 3,486 views; 'Mystery of 1962 War' - 2,618 views; 'India’s Maritime Boundary' - 2,316 views).",
+  "Extreme Contrast / Shocking Curiosities: Videos with visceral tension or bizarre scale perform reliably (e.g., 'The War Fought Over One Pig' - 1,502 views; 'Kim Jong Un Gave Extreme Punishments' - 1,297 views; 'Google Tricks' - 1,560 views).",
+  "Fast Visual Anchors & Custom Thumbnails: 10 of the top 11 videos utilized custom thumbnails and clear graphic signifiers, contrasting sharply with the bottom tier which had almost none.",
+  "Short, punchy digital titles using digits ('Top 5', '1962', '4 चीजें') outperform long Hindi explanatory sentences."
  ],
  "diagnosis": {
-  "hook": "Weak videos rely on passive, textbook rhetorical questions (e.g., 'Do you know how...', 'Can a South Indian king...'). Top videos slap the viewer with a bold statement, provocative contrast, or direct challenge in the first 1.5 seconds.",
-  "buildup": "Underperforming scripts suffer from 'chronicle fatigue'—listing dates (e.g., 'In 1019 AD', 'In September 1660'), obscure names, and geographic routes in sequence. Pacing slows down, tension dissipates, and viewers swipe away before reaching the climax.",
-  "visuals": "Lack of custom thumbnails on 80%+ of failing videos leaves low-effort, blur-framed auto-captures. Over-reliance on generic AI uniform prompts ('indian', 'officer', 'villager') creates visually static, repetitive historical slides rather than dynamic motion graphic maps or cinematic close-ups.",
-  "titles_topics": "Extreme topic divergence: the channel oscillates from mass-appeal geopolitical power dynamics to school-level biology ('how plants make food') and hyper-niche foreign naval trivia. Pure Devanagari titles with spelled-out Hindi numbers ('तेरह जहाज़ बनाम एक सौ तैंतीस') hurt mobile CTR.",
-  "other": "A batch of recent history shorts published between 7:00-8:00 AM IST failed to gain seed audience traction. While early morning works for geopolitical topics, niche history requires evening prime slots (17:00-20:00 IST) where exploratory browsing is higher."
+  "hook": "The failed videos consistently open with dry, passive, or academic rhetorical questions ('Do you know how...', 'Can just 78 people...', 'How could an empire...'). In Shorts, rhetorical questions invite the viewer to mentally say 'No, and I don't care' and swipe away within 1.5 seconds. Winners immediately drop the viewer into extreme stakes, conflict, or high numbers.",
+  "buildup": "Failed scripts devolve into rapid recitations of dates, obscure names, and geographic coordinates ('Sakkarakkottam', 'Siddi Masud', 'Dharmapala') instead of maintaining narrative suspense around a singular, high-stakes problem or life-and-death struggle.",
+  "visuals": "Recent low-performing videos completely abandoned custom thumbnails (0% custom thumbnails in the sub-100 cohort vs. 90%+ in the top cohort) and rely on generic AI prompt archetypes rather than distinct, high-contrast, kinetic visual storytelling.",
+  "titles_topics": "Severe topic divergence: switching from mass-appeal themes (Indian power, wealth, geopolitics, shocking military rivalries) to school-textbook science ('photosynthesis') and obscure foreign ancient history without Indian resonance ('Admiral Yi', 'Roman concrete', 'Persian cat shields'). Titles are phrased as passive school questions ('कैसे हराया?', 'क्यों बदला गया?') instead of punchy declarative statements.",
+  "other": "Timing and upload cadence: Publishing multiple videos at 07:00 IST back-to-back with generic tags failed to catch recommendation waves without early click verification from engaged subscribers."
  },
  "playbook": {
   "hook_rules": [
-   "Ban question starters like 'Do you know', 'क्या आप जानते हैं', or 'How did X do Y'. Start with an impossible contradiction or shock statement.",
-   "Front-load the stake in beat 1 (e.g., replace 'In 1019 AD, Rajendra Chola marched...' with 'A South Indian emperor marched 2,500 KM just to bring back river water. Why?').",
-   "Include a direct visual or audio disruptor within the first 1.2 seconds (sound effect + fast motion cut).",
-   "Connect historical events to a modern point of pride or relatable entity (e.g., 'The Indian fort that modern artillery couldn't crack').",
-   "Deliver on the immediate promise before second 5 to avoid drop-off before the Shorts shelf counter registers a view."
+   "Ban rhetorical questions: Never start with 'Do you know...', 'Can you believe...', or 'Kya aap jante hain'.",
+   "First-frame visual + verbal disruption: State an unbelievable contradiction or extreme metric in under 3 seconds (e.g., '1660 mein ek akele commander ne 10,000 ki sena ko chhatthi ka doodh yaad dila diya').",
+   "Anchor immediately to stakes: Make clear who wins, who dies, or what empire collapses in sentence one.",
+   "Use bold on-screen text overlays matching the spoken hook word-for-word in the first 2 seconds.",
+   "Never start with dates or background setup: Cut 'In 1019 AD...' or 'On March 12, 1930...'; jump straight into the climax."
   ],
   "buildup_rules": [
-   "Cut all specific calendar years, months, and minor general names unless they are household figures; replace with dramatic stakes ('3 against 300', 'overnight betrayal').",
-   "Use the 'Micro-Cliffhanger' rule: every 7-10 seconds must present a roadblock, counter-attack, or unexpected plot twist.",
-   "Keep short sentences of maximum 8-12 words per spoken beat to maintain vocal momentum in Hindi narration.",
-   "Design seamless loop endings where the final sentence naturally connects back into the hook's opening premise."
+   "Follow the 'Problem -> Escalation -> Climax -> Payoff' formula; eliminate secondary character names and exact dates.",
+   "Inject a mid-video twist (at second 20-25) to prevent mid-roll drop-off (e.g., 'Lekin tabhi ek aisi ghatna hui jisne pura khel palat diya').",
+   "Pace audio beats at under 6 seconds each; no single beat should drone on without new visual momentum.",
+   "Resolve the tension only in the final 3-5 seconds to maximize completion rate."
   ],
   "visual_rules": [
-   "Mandatory custom thumbnail for every single Short with 3 words maximum in high-contrast bold font.",
-   "Use animated 3D route maps and scale comparison silhouettes instead of static AI character portraits.",
-   "Apply kinetic typography for key stats, numbers, and trigger words rather than standard auto-subtitles.",
-   "Cut or transition the visual every 1.5 to 2.5 seconds to retain the fast-scrolling mobile viewer."
+   "Every video must have a high-contrast custom thumbnail featuring an expressive face, map clash, or shocking object with large Hindi/Bilingual text.",
+   "Switch visual assets, camera zooms, or text animations every 1.5 to 2.5 seconds.",
+   "Use map animations, territory borders, and bold arrows when discussing military or geopolitical shifts.",
+   "Ensure color grading has high saturation and high contrast; avoid murky or dim AI-generated static renders."
   ],
   "title_rules": [
-   "Use Arabic numerals (13 vs 133, 78) instead of written words (तेरह, अठहत्तर) for instant cognitive processing.",
-   "Blend Hinglish/English keywords with Hindi emotion (e.g., '13 Ships vs 133! The Impossible War 🌊').",
-   "Add 1 punchy emoji at the end and keep total title length under 55 characters so nothing gets truncated on mobile feeds.",
-   "Test high-curiosity framing: 'The Secret Behind...', 'Why Nobody Dared to...', 'The Real Truth of...'."
+   "Use numerals instead of spelled-out Hindi words (use '13 vs 133' instead of 'तेरह बनाम एक सौ तैंतीस').",
+   "Frame titles around conflict and contrast ('X vs Y', 'Kaise Roka?', 'Sabse Badi Galti') rather than polite questions.",
+   "Include power keywords in English or Hinglish hashtags where applicable (#India, #Geopolitics, #Mystery).",
+   "Keep title length under 55 characters so the punchline doesn't get truncated on mobile Shorts feeds."
   ],
   "topic_rules": [
-   "Prioritize Indian Geopolitics, Strategic Secrets, Military Marvels, and Shocking World Comparisons.",
-   "Kill textbook elementary science (photosynthesis, basic biology) and niche foreign trivia with no Indian cultural tie-in.",
-   "Pick historical stories only if they feature an outrageous underdog victory, forbidden mystery, or high-stakes revenge."
+   "Focus 80% of content on the channel's proven core: Indian military history, modern geopolitical power, wealth/city comparisons, and crazy historical blunders.",
+   "Avoid 5th-to-8th grade syllabus science topics (photosynthesis, cell biology, standard textbooks).",
+   "If covering foreign or ancient history, explicitly link it to a shocking universal theme (e.g., extreme survival, insane military tactics) rather than obscure foreign royalty."
   ],
   "avoid": [
-   "Publishing pure Devanagari titles with no English/Hinglish search tags.",
-   "Relying on auto-generated YouTube thumbnails.",
-   "Reading dates, treaties, and minor commander names like an encyclopedia.",
-   "Posting between 11:00 AM and 3:00 PM IST where data shows lowest performance.",
-   "Educational syllabus topics that feel like homework rather than entertainment."
+   "Avoid opening scripts with academic rhetorical questions ('Did you know...').",
+   "Avoid uploading Shorts without custom thumbnails.",
+   "Avoid overloading 45-second scripts with more than two proper nouns or geographical names.",
+   "Avoid phrasing titles like school examination questions ('पौधे धूप से अपना खाना कैसे बनाते हैं?').",
+   "Avoid passive, low-stakes topics that lack pride, mystery, or conflict."
   ]
  }
 }
