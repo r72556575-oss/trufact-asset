@@ -142,7 +142,27 @@ def channel_profile():
     return text, public
 
 COACH_FILE = "playbook.json"
+JOURNAL_FILE, REPORT_FILE = "analysis_log.json", "analysis_latest.md"
 LEARN = ""
+CHANGES_LOG = ("2026-11-29: new niche 'Untold India & Turning Points' (before: war-jugaad and route-map stories), new Documentary evidence-board animation style (before: map / low-poly / cartoon styles), "
+               "60-second videos in 9:16. 2026-11-30: videos go public at 18:30 IST (before: 07:00 IST). Titles: short, curiosity-driven Hindi with one emoji; at most 2 hashtags.")
+
+def load_journal():
+    try: return json.load(open(JOURNAL_FILE))
+    except Exception: return []
+
+def save_journal(journal, j, median, n_videos):
+    """keeps the daily analysis: analysis_log.json (last 60 days) and analysis_latest.md (readable Hindi report)"""
+    entry = {"date": str(datetime.date.today()), "videos_analysed": n_videos, "median_views": median, **{k: j.get(k) for k in ("observation", "why_views_low", "fixes_for_next_video", "last_fix_worked", "check_next_time")}}
+    try: json.dump(([e_ for e_ in journal if e_.get("date") != entry["date"]] + [entry])[-60:], open(JOURNAL_FILE, "w"), indent=1, ensure_ascii=False)
+    except Exception as e: log("  journal not saved:", e)
+    md = [f"# चैनल का रोज़ का विश्लेषण: {entry['date']}", "", f"देखे गए वीडियो: {n_videos} | बीच का (median) व्यू: {median}", "", "## आज की स्थिति", str(j.get("observation") or ""), "", "## व्यू क्यों नहीं आ रहे"]
+    md += [f"- {x}" for x in (j.get("why_views_low") or [])]
+    md += ["", "## अगले वीडियो में ये सुधार होंगे"] + [f"- {x}" for x in (j.get("fixes_for_next_video") or [])]
+    md += ["", "## पिछला सुधार काम आया?", str(j.get("last_fix_worked") or ""), "", "## कल क्या देखना है", str(j.get("check_next_time") or "")]
+    try: open(REPORT_FILE, "w", encoding="utf-8").write("\n".join(md) + "\n")
+    except Exception as e: log("  report not saved:", e)
+    log("DAILY ANALYSIS:", json.dumps(entry, ensure_ascii=False)[:1500])
 
 def performance_coach(rows, hist):
     """Reads every public video's numbers (and our own past scripts) and writes a playbook of concrete fixes for the next video."""
@@ -151,7 +171,7 @@ def performance_coach(rows, hist):
     data = []
     for r in rows:
         d = dict(r)
-        if r["id"] in ours: d["our_script"] = {"hook": ours[r["id"]].get("hook"), "beats": ours[r["id"]].get("beats"), "uniforms": ours[r["id"]].get("uniforms")}
+        if r["id"] in ours: d["our_script"] = {"hook": ours[r["id"]].get("hook"), "beats": ours[r["id"]].get("beats"), "style": ours[r["id"]].get("style"), "series": ours[r["id"]].get("series")}
         data.append(d)
     med = sorted(r["views"] for r in rows)[len(rows) // 2]
     ask = (f"You are a YouTube Shorts growth coach for the Hindi channel {CHANNEL}. Below is the real data of every public video (views, views_per_day, likes, like_pct, duration in seconds, "
@@ -161,6 +181,14 @@ def performance_coach(rows, hist):
            "Compare the best and the worst videos honestly. Only state a pattern if the numbers support it; say when the data is too small. Note that retention (drop-off) data is NOT available, so judge the hook only from titles, topics, likes and length. "
            "Return JSON: {\"weak_videos\": [{\"title\": \"\", \"views\": 0, \"likely_reasons\": [\"\"]}], \"what_works\": [\"\"], \"diagnosis\": {\"hook\": \"\", \"buildup\": \"\", \"visuals\": \"\", \"titles_topics\": \"\", \"other\": \"\"}, "
            "\"playbook\": {\"hook_rules\": [\"5 concrete rules\"], \"buildup_rules\": [\"4 concrete rules\"], \"visual_rules\": [\"4 concrete rules\"], \"title_rules\": [\"4 concrete rules\"], \"topic_rules\": [\"3 concrete rules\"], \"avoid\": [\"\"]}}")
+    journal = load_journal()
+    ask += (f"\n\nTODAY: {datetime.date.today()}. You are the channel's daily human-like manager: look at the numbers the way an experienced YouTube manager would, find WHY views are not coming, and decide what to fix in the next video. "
+            f"CHANNEL CHANGES LOG: {CHANGES_LOG} Judge videos before and after each change separately, and treat videos younger than 2 days as too early to judge. "
+            f"YOUR PREVIOUS JOURNAL ENTRIES (oldest first, check whether your earlier fixes helped): {json.dumps(journal[-4:], ensure_ascii=False)}\n"
+            "ADDITIONAL REQUIRED KEY in the same JSON object: \"journal\": {\"observation\": \"<Hindi in Devanagari, 2-3 plain sentences: what the numbers say today>\", "
+            "\"why_views_low\": [\"<up to 4 concrete reasons in Hindi, most likely first, each tied to the data>\"], "
+            "\"fixes_for_next_video\": [\"<3-5 concrete changes in Hindi for the NEXT video: hook, story, visuals, title, description, topic>\"], "
+            "\"last_fix_worked\": \"<Hindi: yes / no / too early, with the numbers>\", \"check_next_time\": \"<Hindi: what to look at tomorrow>\"}.")
     try:
         txt = text_of(gemini_text({"contents": [{"parts": [{"text": ask}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}))
         pb = json.loads(re.sub(r"^```json|```$", "", txt.strip(), flags=re.M).strip())
@@ -171,6 +199,11 @@ def performance_coach(rows, hist):
     log("COACH DIAGNOSIS:", json.dumps(pb.get("diagnosis"), ensure_ascii=False)[:1500]); log("COACH WEAK:", json.dumps(pb.get("weak_videos"), ensure_ascii=False)[:900])
     p = pb.get("playbook") or {}
     lines = [f"{k.replace('_', ' ').upper()}: " + " | ".join(map(str, v)) for k, v in p.items() if isinstance(v, list) and v]
+    j = pb.get("journal") if isinstance(pb.get("journal"), dict) else None
+    if j:
+        save_journal(journal, j, med, len(rows))
+        fixes = [str(x) for x in (j.get("fixes_for_next_video") or []) if x]
+        if fixes: lines.append("FIXES FOR THIS VIDEO (from the daily channel analysis, apply all): " + " | ".join(fixes))
     return "\n".join(lines)
 
 # ----------------------------------------------------------------------------- 1. topic + script
@@ -516,7 +549,7 @@ def main():
     res = publish(os.path.join(OUT, "short.mp4"), script)
     mv = re.search(r'"(?:id|videoId)"\s*:\s*"([A-Za-z0-9_-]{11})"', res or "")
     hist["topics"].append({"date": str(datetime.date.today()), "title": script["title"], "wiki": script.get("wiki"), "video_id": mv.group(1) if mv else None, "hook": beats[0]["english"],
-                           "beats": [b["english"] for b in script["beats"]], "qid": script.get("qid"), "series": script.get("series") or None, "part": script.get("part"),
+                           "beats": [b["english"] for b in script["beats"]], "style": "documentary", "qid": script.get("qid"), "series": script.get("series") or None, "part": script.get("part"),
                            "places": [c_["place"]["name"] for c_ in script.get("cards", []) if isinstance(c_.get("place"), dict) and c_["place"].get("name")]}); hist["topics"] = hist["topics"][-300:]
     json.dump(hist, open(HIST, "w"), indent=1, ensure_ascii=False)
     log("done")
