@@ -1,0 +1,87 @@
+[
+ {
+  "id": 1,
+  "wiki": "Battle of Rezang La",
+  "series": "भारत के युद्ध-मोड़",
+  "angle": "120 Indian soldiers, minus-degree cold, and more than 1,000 Chinese troops in front of them (1962)",
+  "alt": []
+ },
+ {
+  "id": 4,
+  "wiki": "Operation Trident (1971)",
+  "series": "भारत के युद्ध-मोड़",
+  "angle": "In one night the Indian Navy shook Karachi harbour so hard that the world was stunned (1971)",
+  "alt": [
+   "Operation Trident"
+  ]
+ },
+ {
+  "id": 2,
+  "wiki": "Operation Polo",
+  "series": "भारत के युद्ध-मोड़",
+  "angle": "After independence, a separate country was about to form in the middle of India: what happened in just 5 days (Hyderabad)",
+  "alt": []
+ },
+ {
+  "id": 8,
+  "wiki": "Azad Hind",
+  "series": "आज़ादी के अनसुने किस्से",
+  "angle": "A government and army in the freedom struggle that even made its own currency (Azad Hind Fauj, Subhas Chandra Bose)",
+  "alt": [
+   "Indian National Army",
+   "Provisional Government of Free India"
+  ]
+ },
+ {
+  "id": 5,
+  "wiki": "Bhagat Singh",
+  "series": "आज़ादी के अनसुने किस्से",
+  "angle": "What was Bhagat Singh writing in his jail cell in his last days before the hanging?",
+  "alt": []
+ },
+ {
+  "id": 6,
+  "wiki": "Koh-i-Noor",
+  "series": "आज़ादी के अनसुने किस्से",
+  "angle": "How did the Koh-i-Noor leave India? The real story is not just loot, it is tied to a treaty",
+  "alt": [
+   "Kohinoor"
+  ]
+ },
+ {
+  "id": 3,
+  "wiki": "Vikram Sarabhai",
+  "series": "भारत कैसे बना ताक़त",
+  "angle": "When rocket parts were carried on bicycles and bullock carts, this man laid the foundation of ISRO",
+  "alt": []
+ },
+ {
+  "id": 7,
+  "wiki": "PARAM",
+  "series": "भारत कैसे बना ताक़त",
+  "angle": "When the US refused to give India a supercomputer, what did Indian scientists do? (PARAM)",
+  "alt": [
+   "PARAM (supercomputer)",
+   "Param (supercomputer)"
+  ]
+ },
+ {
+  "id": 9,
+  "wiki": "1991 Indian economic crisis",
+  "series": "भारत कैसे बना ताक़त",
+  "angle": "In 1991 India had foreign exchange for only a few weeks and had to pledge gold: then one decision changed everything",
+  "alt": [
+   "Economic liberalisation in India",
+   "Indian economic crisis of 1991"
+  ]
+ },
+ {
+  "id": 10,
+  "wiki": "Indus Valley Civilisation",
+  "series": "",
+  "angle": "The biggest puzzle of the Indus Valley: a drainage system better than many modern cities, yet how did it end?",
+  "alt": [
+   "Indus Valley civilization"
+  ]
+ }
+]

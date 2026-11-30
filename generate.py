@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """TruFact daily Short generator.
 
-Hindi boy voice (Gemini TTS) + English captions + the "Empire" 2D style (TechCM engine: animated parchment history map, campaign arrows,
-illustrated scenes, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 07:00 IST.
+Hindi boy voice (Gemini TTS) + English captions + the "Documentary" 2D style (TechCM engine: evidence board with pinned cards, red marks,
+sepia silent-film insert, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 07:00 IST.
 Runs on GitHub Actions (see .github/workflows/daily.yml). Nothing needs to be typed by a human.
 """
 import os, sys, json, math, base64, time, random, wave, subprocess, datetime, re, asyncio
 import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-import empire_video as atlas          # Empire-style animated parchment map engine (empire_engine/)
+import doc_video as atlas              # Documentary (evidence board) engine, TechCM 2D animation (empire_engine/)
 
 # ----------------------------------------------------------------------------- config
 SR = 24000
@@ -25,14 +25,11 @@ VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
 TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
 PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 7, 0
 CHANNEL = "TruFact"
-# The owner's chosen story type: how the weaker side won a war with a clever trick ("jugaad") in olden times.
-STORY_BRIEF = ("true stories from old history (before 1950) that are built around a ROUTE: a march, journey, voyage, escape, expedition, trade route or campaign across real geography, "
-               "the kind a history atlas explains with a line drawn across a map: a clear start place, 3-6 named places along the way, a destination, real dates, approximate distances, "
-               "and one number that adds up (km, days, soldiers, ships). A clever trick or jugaad on the way is welcome but not required. Examples of the kind of story: "
-               "Shivaji Maharaj's escape from Agra to Raigad, Gandhi's Dandi Salt March (about 390 km), Alexander's march to the Hydaspes, Chandragupta's campaign, Rajendra Chola's march to the Ganga, "
-               "Vasco da Gama's voyage to Calicut, Zheng He's voyages, Hannibal crossing the Alps, Napoleon's march to Moscow, Genghis Khan's campaign west, Marco Polo's journey, the Silk Road, "
-               "Magellan's circumnavigation, Lewis and Clark, Operation Mincemeat")
-CATEGORIES = ["Indian history"] * 7 + ["world history"] * 3             # 70 percent Indian stories, 30 percent world stories
+# The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
+NICHE = ("Untold India & Turning Points: little-known stories, turning points and surprises from India's history, geopolitics, science and society "
+         "(for example the 1962 Battle of Rezang La, Operation Polo, Operation Trident 1971, Vikram Sarabhai and ISRO, the Azad Hind Fauj, the 1991 crisis, the Indus Valley). "
+         "Format: 45-60 second high-retention Shorts with a clear hook, fast visual pacing and a strong ending loop. Consistency: ONLY this niche (no random lists of cars or gadgets).")
+QUEUE_FILE = "topics_queue.json"          # the first topics, in order; when they are used up Gemini picks new ones in the same niche
 FONT_CANDS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
 FONT_PATH = next((p for p in FONT_CANDS if os.path.exists(p)), None)
@@ -191,9 +188,15 @@ def wiki_extract(title):
     except Exception as e:
         log("  wiki error:", e); return None, None
 
+def queue_candidates(hist):
+    """topics from topics_queue.json that are not uploaded yet, in order"""
+    try: q = json.load(open(QUEUE_FILE))
+    except Exception: return []
+    done = {t.get("qid") for t in hist.get("topics", []) if t.get("qid")}
+    return [x for x in q if x.get("id") not in done]
+
 def make_script(hist):
     today = datetime.date.today()
-    cat = CATEGORIES[today.toordinal() % len(CATEGORIES)]
     used = [t["title"] for t in hist["topics"][-80:]] + [t["wiki"] for t in hist["topics"][-80:] if t.get("wiki")]
     if OFFLINE: return offline_script()
     # step A: pick a topic that has a real Wikipedia article, then ground the script on that article only
@@ -202,71 +205,81 @@ def make_script(hist):
     prof = channel_profile(); profile, rows = (prof if prof else (None, []))
     learn = performance_coach(rows, hist) if rows else ""
     LEARN = learn
-    region = "Indian history (India's kings, commanders and soldiers)" if cat == "Indian history" else "world history (any country)"
-    ctx = (f"CHANNEL DATA (for tone and audience only):\n{profile}\n\n") if profile else ""
-    ask = (f"You choose the next 60-second YouTube Shorts story for a Hindi channel.\n{ctx}"
-           f"MANDATORY STORY TYPE: {STORY_BRIEF}.\n"
-           f"Today's region: {region}.\n"
-           + (f"LEARNINGS FROM THE CHANNEL'S REAL NUMBERS (follow them when choosing): {learn}\n" if learn else "")
-           + "Strongly prefer FAMOUS, relatable stories that many Indians already know or search for (Indian rulers and battles, Chanakya, Shivaji, Rani Lakshmibai, the Trojan Horse, Napoleon, Hannibal), because obscure foreign battles got very few views on this channel.\n"
-           "Suggest 10 English Wikipedia article titles (a march, journey, expedition, voyage, escape, campaign or trade-route article) for stories of this type. Each must: "
-           "be a clear, well-sourced event whose route, places, dates and distances are documented in the article; be NEW (not in this used list: " + str(used) + "); "
-           "be well known or at least exciting for Hindi-speaking youth; contain no graphic gore; avoid anything about religion-versus-religion conflict, "
-           "modern politics or events after 1950. "
-           "NEVER pick a battle whose story is already uploaded, even under a different name: compare against ALL UPLOADED TITLES above (for example 'Mud Wall' = Battle of Saraighat, 'Sacred Cats' = Battle of Pelusium, "
-           "'Local Divers' = Battle of Colachel, 'Impossible Sea Battle' = Battle of Myeongnyang, 'Taj Mahal' = Taj Mahal). "
-           "Return JSON: {\"niche\": \"...\", \"audience\": \"...\", \"why\": \"...\", \"wikipedia_titles\": [\"exact Wikipedia article title\", ...]} with the best story first.")
-    cj = text_of(gemini_text({"contents": [{"parts": [{"text": ask}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}}))
-    log("candidate reply:", cj[:300].replace("\n", " "))
-    try: cands = json.loads(re.sub(r"^```json|```$", "", cj.strip(), flags=re.M).strip())
-    except Exception as e: log("  candidate JSON error:", e); cands = []
-    if isinstance(cands, dict):
-        log("  strategist says: niche=", cands.get("niche"), "| audience=", cands.get("audience"), "| why=", cands.get("why"))
-        cands = cands.get("wikipedia_titles") or next((v for v in cands.values() if isinstance(v, list)), [])
-    for t in cands:
-        t = t if isinstance(t, str) else (t.get("title") if isinstance(t, dict) else str(t))
-        title, extract = wiki_extract(str(t))
-        log(f"  candidate {t!r} -> {title!r}, {len(extract or '')} chars")
-        if extract and len(extract) >= 2500: break
-        title, extract = None, None
-    if not extract: raise RuntimeError("no usable Wikipedia topic found")
+    queued = None
+    for q_ in queue_candidates(hist):
+        for w_ in [q_["wiki"]] + list(q_.get("alt", [])):
+            tt_, ee_ = wiki_extract(w_)
+            log(f"  queue topic {q_['id']} {w_!r} -> {tt_!r}, {len(ee_ or '')} chars")
+            if ee_ and len(ee_) >= 1500: queued, title, extract = q_, tt_, ee_; break
+        if queued: break
+    recent = [(t.get("title"), t.get("series")) for t in hist["topics"][-6:]]
+    if not queued:
+        ctx = (f"CHANNEL DATA (for tone and audience only):\n{profile}\n\n") if profile else ""
+        ask = (f"You choose the next 60-second YouTube Shorts story for the Hindi channel {CHANNEL}.\n{ctx}"
+               f"CHANNEL NICHE (mandatory, stay inside it): {NICHE}\n"
+               + (f"LEARNINGS FROM THE CHANNEL'S REAL NUMBERS (follow them when choosing): {learn}\n" if learn else "")
+               + f"RECENT VIDEOS (title, series): {recent}. When it fits naturally, continue or complement one of these as a mini-series (3-4 linked videos, e.g. a war series or a freedom-struggle series).\n"
+               "Suggest 10 English Wikipedia article titles for stories of this niche. Each must: "
+               "be a real, well-sourced event, person, discovery or decision that the article describes in detail (dates, numbers, places, people); be NEW (not in this used list: " + str(used) + "); "
+               "be exciting or surprising for Hindi-speaking youth, with a strong hook (impossible odds, a secret, a reversal, a surprising number); contain no graphic gore; "
+               "avoid religion-versus-religion conflict and current party politics. "
+               "NEVER pick a story that is already uploaded, even under a different name: compare against ALL UPLOADED TITLES above. "
+               "Return JSON: {\"niche\": \"...\", \"audience\": \"...\", \"why\": \"...\", \"wikipedia_titles\": [\"exact Wikipedia article title\", ...]} with the best story first.")
+        cj = text_of(gemini_text({"contents": [{"parts": [{"text": ask}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}}))
+        log("candidate reply:", cj[:300].replace("\n", " "))
+        try: cands = json.loads(re.sub(r"^```json|```$", "", cj.strip(), flags=re.M).strip())
+        except Exception as e: log("  candidate JSON error:", e); cands = []
+        if isinstance(cands, dict):
+            log("  strategist says: niche=", cands.get("niche"), "| audience=", cands.get("audience"), "| why=", cands.get("why"))
+            cands = cands.get("wikipedia_titles") or next((v for v in cands.values() if isinstance(v, list)), [])
+        for t in cands:
+            t = t if isinstance(t, str) else (t.get("title") if isinstance(t, dict) else str(t))
+            title, extract = wiki_extract(str(t))
+            log(f"  candidate {t!r} -> {title!r}, {len(extract or '')} chars")
+            if extract and len(extract) >= 2500: break
+            title, extract = None, None
+        if not extract: raise RuntimeError("no usable Wikipedia topic found")
     research = f"Wikipedia article '{title}':\n{extract[:7500]}"
     log("topic:", title, "| extract chars:", len(extract))
-    prompt = f"""You write a 60-second YouTube Short for the channel {CHANNEL}: a gripping true history story built around a ROUTE (a march, journey, voyage, escape or campaign across real places), told the way a history atlas would: where it started, the named places along the way with dates, the key obstacle, the clever move or turning point, and where it ended. It will be shown as an animated parchment history MAP in the style of the Ottoman-Empire history videos: a red campaign arrow draws itself from place to place with a rider or ship at its tip, city names pop up, a year plate rolls, crossed swords slam down at the battle or goal, and two illustrated scenes (the danger and the clever move, then the victory) are cut in between the map shots. Use real dates, place names and distances (say 'about' for estimates); never invent numbers.
-Use ONLY facts that are stated in this source text (do not add outside facts). The only exception: the approximate latitude and longitude of the named real places, which you give from general geographic knowledge:
+    angle_line = (f"SUGGESTED ANGLE FOR THIS VIDEO (from the channel owner; keep every fact true to the source): {queued['angle']}\n" if queued else "")
+    series_line = (f"This video belongs to the mini-series: {queued['series']}. Put exactly that text in \"series\".\n" if queued and queued.get("series") else "")
+    prompt = f"""You write a 60-second YouTube Short for the channel {CHANNEL}, niche: Untold India & Turning Points. It is a gripping TRUE story about a little-known turning point of Indian history, geopolitics, science or society. It will be shown as a DOCUMENTARY EVIDENCE BOARD: one camera glides over a board of pinned cards (a silhouette or drawn figure, an official document, a newspaper clipping, a sticky note, a polaroid), red circles and underlines land on key words, red strings connect the cards, a stamp slams down, one sepia silent-film insert shows the key moment, and the closing line contrasts what people believed with what was true. Use real dates, names and numbers from the source only (say 'about' for estimates); never invent numbers, quotes or documents.
+{angle_line}{series_line}Use ONLY facts that are stated in this source text (do not add outside facts). The only exception: approximate latitude and longitude of real places you name, from general geographic knowledge:
 {research}
 
 LEARNINGS FROM THIS CHANNEL'S REAL VIEW NUMBERS (apply them):
 {LEARN or 'none yet'}
 
 Return JSON with this exact shape:
-{{"title": "<Hindi (Devanagari) or Hinglish title, max 60 chars, exactly ONE emoji, built like the best titles of this channel: a direct question or a shock plus a number or the impossible odds; do not reveal the trick; no clickbait lies>",
-  "description": "<2-3 Hindi sentences that tease the story and END WITH A QUESTION asking viewers to comment, then 5 hashtags including #Shorts>",
+{{"title": "<Hindi (Devanagari) title, max 50 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
+  "description": "<2-3 Hindi sentences that tease the story and END WITH A QUESTION asking viewers to comment, then at most 2 hashtags (never an @handle)>",
   "tags": ["<10 short tags, mix of Hindi and English>"],
-  "title_lines": ["<English headline line 1, max 14 characters, e.g. Hannibal's>", "<English headline line 2, max 14 characters, e.g. Alps March>"],
-  "date_chip": "<UPPER CASE English, max 30 chars: the year and the route, e.g. 218 BC · SPAIN TO ITALY>",
-  "route": [ {{"name": "<real place, English, max 14 chars>", "lat": 0.0, "lon": 0.0, "date": "<real date or year of arriving there, max 14 chars, or empty>"}} ],
-  "extra": [ ],
-  "arrow_label": "<UPPER CASE, max 22 chars, who or what marches, with a number if the source gives one, e.g. 37 ELEPHANTS>",
-  "trick_label": "<UPPER CASE English, max 24 chars, the clever move or turning point, e.g. FIRE AND VINEGAR; empty string if the story has no trick>",
-  "year_from": <integer: the year the story starts, BC years negative, e.g. -218>, "year_to": <integer: the year it ends>,
-  "battle": {{"name": "<UPPER CASE English place or battle name, max 14 chars>", "lat": 0.0, "lon": 0.0}},
-  "hero_role": "<who the story follows, exactly one of: soldier archer knight king queen sultan janissary mughal maratha rajput chola british mongol merchant scholar peasant>",
-  "foe_role": "<the opposing side, one of the same list>",
-  "mood": "<one of: day dawn dusk night storm>", "setting": "<background skyline, one of: ottoman mughal temple europe town>", "marcher": "<what travels along the route: horse (army or rider), ship (voyage) or banner (walking march)>",
-  "counter": {{"value": 0, "unit": "<km|days|soldiers|ships|miles>", "label": "<UPPER CASE English, max 26 chars, what the number counts, e.g. MARCH TO ITALY>", "about": true}},
-  "take_lines": ["<English takeaway line 1, max 16 chars>", "<English takeaway line 2, max 16 chars, last word is the punch>"],
+  "series": "<short Hindi series name if the story belongs to a mini-series with the recent videos, else an empty string>",
+  "title_lines": ["<English headline line 1, max 14 characters, e.g. Rezang La's>", "<English headline line 2, max 14 characters, e.g. Last Stand>"],
+  "date_chip": "<UPPER CASE English, max 30 chars: the year and the place, e.g. 1962 * LADAKH>",
+  "year": <integer: year of the key event, BC years negative>, "year_sub": "<UPPER CASE English, max 34 chars: place and date shown under the opening year, e.g. CHUSHUL, LADAKH * 18 NOV>",
+  "board": "<'map' if the places matter (then region is required); otherwise one of: paper (news, politics, economy), dossier (people, science), cork (mystery, investigation), chalk (ancient mystery, puzzle), digital (technology)>",
+  "region": <[lon_min, lat_min, lon_max, lat_max] a box of at least 4 degrees each way around the places, only for board map; otherwise null>,
+  "cards": [ <EXACTLY 7 card objects; card number i is on screen while beat i is spoken> ],
+  "insert": {{"hero_role": "<the side the story follows, exactly one of: soldier archer knight king queen sultan janissary mughal maratha rajput chola british mongol merchant scholar peasant>", "foe_role": "<the other side, same list>", "mood": "<day|dawn|dusk|night|storm>", "setting": "<ottoman|mughal|temple|europe|town>", "intertitle": ["<English line 1, max 22 chars>", "<English line 2, max 22 chars>"]}},
+  "believed": "<English, max 32 chars: what people believed, or the official story>", "truth": "<English, max 24 chars: what was true; the punch, no full stop>",
+  "end_title": "<UPPER CASE English, max 16 chars, the name of the story>",
   "beats": [ {{"hindi": "...", "english": "..."}} ]}}
 
+Card objects (all card text is plain ASCII English, short, no emojis; never a real person's photo):
+- photo: {{"kind": "photo", "hat": "<fedora|cap|turban or empty>", "art": "<a figure role from the insert list, or empty for an anonymous silhouette>", "tag": "<UPPER CASE label max 20 chars, e.g. MAJOR SHAITAN SINGH>", "place": {{"name": "<real place>", "lat": 0.0, "lon": 0.0}} or null}}
+- polaroid: like photo, plus "caption": "<max 22 chars>".
+- doc: {{"kind": "doc", "title": "<UPPER CASE max 20 chars, e.g. ORDER OF THE DAY>", "date": "<max 14 chars>", "lines": ["<2-3 lines, each max 26 chars>"], "circle": "<1-3 words copied EXACTLY from one of the lines>", "underline": "<words copied EXACTLY from a different line>", "tag": "...", "stamp": "<optional UPPER CASE word max 10 chars>"}}
+- news: {{"kind": "news", "date": "<newspaper name, UPPER CASE max 22 chars>", "headline": "<max 38 chars>", "lines": ["<1-2 lines, each max 28 chars>"], "underline": "<words copied EXACTLY from a line>", "stamp": "<optional>"}}
+- note: {{"kind": "note", "lines": ["<2-3 very short lines, each max 12 chars, e.g. a number or a question: 120 men. / -30 C>"]}}
+Use at least 3 different card kinds, at most 2 stamps in total, put "place" on at most 4 cards and only when board is map. Every number on a card must be in the source.
+
 Rules:
-- "route": 4 to 6 real places IN TRAVEL ORDER (start place first, destination last), at least 80 km apart from each other, each named in the source. lat and lon are decimal degrees (south and west negative). "extra": optional, at most 2 side routes that the source mentions (for example a second army or the return), each {{"points": [{{"lat":..,"lon":..}}, ...]}} with 2-4 points; otherwise [].
-- "counter": ONE number that the source states (distance, days, soldiers or ships) as a plain number, with "about" true if the source says about or approximately.
 - HOOK (beat 1, the first two seconds): open with the most shocking fact, the impossible odds, or a direct question, in at most 12 Hindi words. Never a greeting, never background first. Style example: तेरह नावें... और सामने एक सौ तैंतीस! फिर भी जीत किसकी हुई?
-- SUSPENSE BUILD-UP: beats 2 and 3 raise the stakes and the question "how can they possibly win?" and beat 3 ends on a mini-cliffhanger; hold the trick back until beat 4; beat 5 shows it working step by step; beat 6 is the payoff and says the counter number out loud; beat 7 calls back to the hook. Every beat should end on something that makes the viewer need the next sentence.
-- MAP TIMING: beats 1-2 show the map and the start of the route; beats 3-4 are an illustrated scene (the danger, then the clever move); beats 5-6 are the map again with the march along the rest of the route (beat 5 names the later places of \"route\" in order) and the battle or arrival (beat 6 must say the counter number aloud); beat 7 is an illustrated victory scene with the lesson and matches take_lines.
-- Exactly 7 beats = 7 short sentences, told as a gripping story: 1 hook with the impossible odds, 2 who/where/when, 3 the danger or problem, 4 the clever move or turning point (the key reveal), 5 how the trick worked, 6 the result with the number, 7 a punchy closing line about the lesson. Name the people and the place. If a detail is only legend, say 'कहा जाता है'. Be neutral and respectful to every community, no hatred, no gore.
-- "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari (क्विकलाइम). 15-24 words per beat; total 145-165 Hindi words in all (the narration must fill about 60 seconds). No emojis.
+- SUSPENSE BUILD-UP: beats 2 and 3 raise the stakes and the question 'how can this possibly end well?'; beat 3 ends on a mini-cliffhanger; beat 4 is the turning point; beat 5 is the dramatic moment that plays as the sepia silent-film insert (describe the action, no gore); beat 6 is the result and says the key number out loud; beat 7 calls back to the hook and matches the 'believed' / 'truth' lines. Every beat ends on something that makes the viewer need the next sentence.
+- Exactly 7 beats = 7 short sentences, told as a gripping story: 1 hook, 2 who/where/when, 3 the danger or problem, 4 the turning point, 5 the key moment, 6 the result with the number, 7 a punchy closing line. Name the people and the place. If a detail is only legend, say 'कहा जाता है'. Be neutral and respectful to every community and country, no hatred, no gore.
+- "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari. 15-24 words per beat; total 145-165 Hindi words in all (the narration must fill about 60 seconds). No emojis.
 - "english": a faithful, natural English translation of that beat for captions, max 22 words, numbers as digits.
 - Be accurate. Never invent facts that are not in the source text."""
     last = None
@@ -276,16 +289,18 @@ Rules:
         try:
             s = json.loads(re.sub(r"^```json|```$", "", text_of(resp).strip(), flags=re.M).strip())
             assert len(s["beats"]) == 7 and all(b["hindi"] and b["english"] for b in s["beats"])
-            r = s["route"]; assert 3 <= len(r) <= 6 and all(isinstance(p.get("lat"), (int, float)) and isinstance(p.get("lon"), (int, float)) and p.get("name") for p in r)
-            assert all(-90 <= p["lat"] <= 90 and -180 <= p["lon"] <= 180 for p in r)
-            assert max(abs(p["lat"] - r[0]["lat"]) + abs(p["lon"] - r[0]["lon"]) for p in r) > 0.8, "route too short on the map"
-            s.setdefault("extra", []); s["extra"] = [e for e in s["extra"] if isinstance(e, dict) and len(e.get("points", [])) >= 2 and all(isinstance(q.get("lat"), (int, float)) and isinstance(q.get("lon"), (int, float)) for q in e["points"])][:2]
-            c = s["counter"]; assert float(c["value"]) > 0 and c.get("unit") and c.get("label")
-            assert len(s["title_lines"]) == 2 and len(s["take_lines"]) == 2 and s.get("date_chip")
-            s.setdefault("arrow_label", ""); s.setdefault("trick_label", ""); s["seed"] = today.toordinal() % 1000
-            for k_, d_ in (("hero_role", "soldier"), ("foe_role", "soldier"), ("mood", "dusk"), ("setting", "town"), ("marcher", "horse")): s.setdefault(k_, d_)
-            s["battle"] = s["battle"] if isinstance(s.get("battle"), dict) else {}
+            cards_ = s.get("cards"); assert isinstance(cards_, list) and len(cards_) == 7 and all(isinstance(c_, dict) for c_ in cards_), "need exactly 7 cards"
+            assert len(set(c_.get("kind") for c_ in cards_)) >= 2, "cards need variety"
+            assert len(s["title_lines"]) == 2 and s.get("date_chip"), "title lines / date chip missing"
+            s["year"] = int(float(s["year"]))
+            s.setdefault("year_sub", ""); s.setdefault("believed", ""); s.setdefault("truth", ""); s.setdefault("end_title", ""); s.setdefault("insert", {}); s.setdefault("series", "")
+            s["seed"] = today.toordinal() % 1000
             assert re.search(r"[\u0900-\u097F]", s["beats"][0]["hindi"])
+            if queued:
+                s["qid"] = queued["id"]; s["series"] = queued.get("series") or s.get("series") or ""
+            if s.get("series"):
+                part = 1 + sum(1 for t_ in hist["topics"] if t_.get("series") == s["series"]); s["part"] = part
+                if "भाग" not in s["title"] and len(s["title"]) + 9 <= 95: s["title"] = f'{s["title"]} (भाग {part})'
             s["wiki"] = title
             return s
         except Exception as e:
@@ -293,17 +308,34 @@ Rules:
     raise RuntimeError(f"script generation failed: {last}")
 
 def offline_script():
-    H7 = ["तीस हज़ार सैनिक और सैंतीस हाथी, और सामने आल्प्स के बर्फ़ीले पहाड़!", "दो सौ अठारह ईसा पूर्व में हैनिबल स्पेन से इटली की ओर निकला।", "रास्ते में नदियाँ थीं, कड़ाके की ठंड थी और दुश्मन भी।",
-          "फिर उसने वह किया जो कोई सोच भी नहीं सकता था: पहाड़ पार करना।", "सिरका और आग से उसने चट्टानें तोड़ीं, कहा जाता है।", "लगभग पंद्रह सौ किलोमीटर चलकर वह इटली पहुँच गया।", "हिम्मत हो तो पहाड़ भी रास्ता दे देते हैं।"]
-    E7 = ["Thirty thousand soldiers, 37 elephants, and the snowy Alps ahead!", "In 218 BC, Hannibal set out from Spain toward Italy.", "Rivers, bitter cold and enemies waited on the way.",
-          "Then he did what nobody thought possible: he crossed the mountains.", "Legend says fire and vinegar cracked the rocks.", "After about 1,500 km he reached Italy.", "With courage, even mountains make a road."]
-    return {"title": "हैनिबल ने आल्प्स कैसे पार किए? 🐘", "description": "हैनिबल की अनोखी यात्रा। आपको क्या लगता है, कैसे किया उसने? कमेंट करें। #Shorts #History #Hannibal #TruFact #Story", "tags": ["hannibal", "alps", "history"],
-            "title_lines": ["Hannibal's", "Alps March"], "date_chip": "218 BC · SPAIN TO ITALY", "seed": 3, "arrow_label": "37 ELEPHANTS",
-            "route": [{"name": "CARTHAGO NOVA", "lat": 37.6, "lon": -0.98, "date": "218 BC"}, {"name": "EBRO", "lat": 41.0, "lon": 0.85, "date": "218 BC"}, {"name": "RHONE", "lat": 43.9, "lon": 4.7, "date": "AUTUMN 218 BC"},
-                      {"name": "ALPS", "lat": 45.1, "lon": 6.9, "date": "OCT 218 BC"}, {"name": "ITALY", "lat": 45.07, "lon": 7.69, "date": "NOV 218 BC"}], "extra": [],
-            "counter": {"value": 1500, "unit": "km", "label": "MARCH TO ITALY", "about": True}, "take_lines": ["Courage beats", "the odds."],
-            "trick_label": "FIRE AND VINEGAR", "year_from": -218, "year_to": -218, "battle": {"name": "ITALY", "lat": 45.07, "lon": 7.69}, "hero_role": "soldier", "foe_role": "soldier", "mood": "dusk", "setting": "europe", "marcher": "horse",
-            "beats": [{"hindi": h, "english": e} for h, e in zip(H7, E7)], "wiki": "Hannibal's crossing of the Alps"}
+    H7 = ["एक सौ बीस भारतीय जवान, माइनस तीस डिग्री की ठंड, और सामने एक हज़ार से ज़्यादा दुश्मन! फिर भी रेज़ांग ला पर क्या हुआ?",
+          "अठारह नवंबर उन्नीस सौ बासठ की सुबह, लद्दाख में पाँच हज़ार मीटर की ऊँचाई पर तेरह कुमाऊँ की चार्ली कंपनी चुशूल की रक्षा कर रही थी।",
+          "सामने से बड़ी फ़ौज आ रही थी, गोला-बारूद कम था, और मदद पहुँचने का कोई रास्ता नहीं था। क्या वे पीछे हट जाएँगे?",
+          "मेजर शैतान सिंह ने साफ़ कहा कि यहीं डटे रहना है। और फिर उस बर्फ़ीली सुबह कुछ ऐसा हुआ जो इतिहास बन गया।",
+          "हर चौकी पर जवान आख़िरी गोली तक लड़े, और दुश्मन की लहर पर लहर टकराती रही, कहा जाता है कि कोई पीछे नहीं हटा।",
+          "इस लड़ाई में एक सौ चौदह जवानों ने बलिदान दिया, लेकिन चुशूल हवाई पट्टी भारत के पास ही रही।",
+          "लोग इसे हारी हुई लड़ाई कहते थे, पर सच यह है कि इसी हिम्मत ने चुशूल को बचा लिया।"]
+    E7 = ["120 Indian soldiers, minus 30 degrees of cold, and over 1,000 enemies ahead! What happened at Rezang La?",
+          "On the morning of 18 November 1962, at 5,000 metres in Ladakh, Charlie Company of 13 Kumaon was defending Chushul.",
+          "A bigger force was coming, ammunition was low, and no help could reach them. Would they fall back?",
+          "Major Shaitan Singh said they would hold the post. And that icy morning, something happened that became history.",
+          "At every post the soldiers fought to the last bullet, wave after wave hit them, and legend says no one stepped back.",
+          "In this battle 114 soldiers gave their lives, yet the Chushul airstrip stayed with India.",
+          "People called it a lost battle, but the truth is this courage saved Chushul."]
+    cards = [{"kind": "photo", "hat": "cap", "tag": "13 KUMAON", "place": {"name": "Chushul", "lat": 33.57, "lon": 78.65}},
+             {"kind": "doc", "title": "ORDER OF THE DAY", "date": "18 NOV 1962", "lines": ["Hold Rezang La", "at 5,000 metres", "No retreat"], "circle": "No retreat", "underline": "Hold Rezang La", "tag": "MAJOR SHAITAN SINGH"},
+             {"kind": "news", "date": "THE FRONTIER TIMES", "headline": "Massive Force Moves Toward Ladakh", "lines": ["Over 1,000 troops reported"], "underline": "Over 1,000 troops", "stamp": "OUTNUMBERED"},
+             {"kind": "note", "lines": ["120 men.", "-30 C."]},
+             {"kind": "polaroid", "art": "soldier", "caption": "C Company, 13 Kumaon", "tag": "CHARLIE COMPANY"},
+             {"kind": "doc", "title": "AFTER ACTION", "date": "FEB 1963", "lines": ["114 fell fighting", "Enemy losses heavy", "Chushul held"], "circle": "Chushul held", "stamp": "HELD"},
+             {"kind": "photo", "art": "king", "tag": "A MEMORIAL"}]
+    return {"title": "रेज़ांग ला: 120 जवान, हज़ार दुश्मन? \U0001F3D4\ufe0f", "description": "रेज़ांग ला की अनसुनी कहानी। आपको क्या लगता है, कमेंट करें। #TruFact #Shorts",
+            "tags": ["rezang la", "1962", "ladakh", "india history"], "series": "भारत के युद्ध-मोड़",
+            "title_lines": ["Rezang La's", "Last Stand"], "date_chip": "1962 * LADAKH", "year": 1962, "year_sub": "CHUSHUL, LADAKH * 18 NOV",
+            "board": "map", "region": [72, 24, 84, 38], "cards": cards,
+            "insert": {"hero_role": "soldier", "foe_role": "soldier", "mood": "storm", "setting": "town", "intertitle": ["Not one man", "stepped back."]},
+            "believed": "A lost battle is a defeat", "truth": "It saved Chushul", "end_title": "REZANG LA",
+            "beats": [{"hindi": h, "english": e} for h, e in zip(H7, E7)], "wiki": "Battle of Rezang La", "seed": 1, "qid": 1}
 
 def read_wav(path):
     with wave.open(path) as w:
@@ -484,7 +516,8 @@ def main():
     res = publish(os.path.join(OUT, "short.mp4"), script)
     mv = re.search(r'"(?:id|videoId)"\s*:\s*"([A-Za-z0-9_-]{11})"', res or "")
     hist["topics"].append({"date": str(datetime.date.today()), "title": script["title"], "wiki": script.get("wiki"), "video_id": mv.group(1) if mv else None, "hook": beats[0]["english"],
-                           "beats": [b["english"] for b in script["beats"]], "places": [p["name"] for p in script["route"]]}); hist["topics"] = hist["topics"][-300:]
+                           "beats": [b["english"] for b in script["beats"]], "qid": script.get("qid"), "series": script.get("series") or None, "part": script.get("part"),
+                           "places": [c_["place"]["name"] for c_ in script.get("cards", []) if isinstance(c_.get("place"), dict) and c_["place"].get("name")]}); hist["topics"] = hist["topics"][-300:]
     json.dump(hist, open(HIST, "w"), indent=1, ensure_ascii=False)
     log("done")
 

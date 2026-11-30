@@ -15,7 +15,7 @@ Channel rules (from the owner's audit, 2026-11-26):
 """
 import os, json, time, asyncio, re, datetime
 import numpy as np
-import generate, empire_video as atlas
+import generate, doc_video as atlas
 
 OUT = generate.OUT
 log = generate.log
@@ -105,7 +105,7 @@ def _edit(s):
               "2. HOOK (beat 1): a direct question or a shocking fact, max 12 Hindi words; it must NEVER start with a greeting or with 'आज हम', 'आज मैं', 'दोस्तों', 'नमस्कार', 'क्या आप जानते हैं'. Change it only if it breaks this.\n"
               "3. FACT CHECK: compare every claim (names, dates, numbers, places, who did what) of every beat with the source text. If a claim is NOT in the source, is contradicted by it, or the source calls it a legend/tradition/uncertain, "
               "rewrite that beat so it is correct, or hedge it with 'कहा जाता है'. A rewritten beat has 15-24 Hindi words (all numbers and years written as Hindi words) and a faithful English translation (max 22 words, digits allowed).\n"
-              "4. DESCRIPTION: 2-3 Hindi sentences that tease the story and end with a question asking viewers to comment, then 5 hashtags including #Shorts; no claim that is not in the source. Return it unchanged if it complies.\n"
+              "4. DESCRIPTION: 2-3 Hindi sentences that tease the story and end with a question asking viewers to comment, then at most 2 hashtags (never an @handle; #Shorts is added automatically); no claim that is not in the source. Return it unchanged if it complies.\n"
               "Be conservative: change as little as possible.")
     try:
         ed = _json_of(generate.text_of(generate.gemini_text({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}})))
