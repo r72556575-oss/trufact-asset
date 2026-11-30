@@ -2,7 +2,7 @@
 """TruFact daily Short generator.
 
 Hindi boy voice (Gemini TTS) + English captions + the "Documentary" 2D style (TechCM engine: evidence board with pinned cards, red marks,
-sepia silent-film insert, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 07:00 IST.
+sepia silent-film insert, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 18:30 IST (6:30 PM).
 Runs on GitHub Actions (see .github/workflows/daily.yml). Nothing needs to be typed by a human.
 """
 import os, sys, json, math, base64, time, random, wave, subprocess, datetime, re, asyncio
@@ -23,7 +23,7 @@ TTS_MODELS = [os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview")
 IMG_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
 TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
-PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 7, 0
+PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 18, 30            # video goes public at 18:30 IST (6:30 PM); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
 NICHE = ("Untold India & Turning Points: little-known stories, turning points and surprises from India's history, geopolitics, science and society "

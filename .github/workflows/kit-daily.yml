@@ -1,6 +1,6 @@
 name: kit-daily
 # Empire style (TechCM 2D engine: animated parchment history map, campaign arrows, illustrated scenes), route-based history stories, 60 s vertical Short.
-# 03:00 IST every day: build + upload as private with publishAt = 07:00 IST the same morning.
+# 03:00 IST every day: build + upload as private with publishAt = 18:30 IST (6:30 PM) the same day.
 on:
   schedule:
     - cron: "30 21 * * *"
@@ -19,7 +19,7 @@ on:
         type: boolean
         default: false
       publish_at_ist:
-        description: "Publish time in IST, e.g. 2026-11-18T09:00 (empty = next 07:00 IST)"
+        description: "Publish time in IST, e.g. 2026-11-18T09:00 (empty = next 18:30 IST)"
         type: string
         default: ""
 
