@@ -1,119 +1,118 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-01",
  "weak_videos": [
   {
    "title": "78 लोग और ब्रिटिश साम्राज्य की हार? 😱",
    "views": 8,
    "likely_reasons": [
-    "Lack of custom thumbnail compared to top performers",
-    "Historical topic presented too academically",
-    "Morning publishing time (07:00 IST) missed peak engagement"
+    "डांडी मार्च एक बहुत ही जानी-पहचानी और स्कूली इतिहास की कहानी है, जिसमें नयापन या तीव्र सस्पेंस महसूस नहीं हुआ।",
+    "कस्टम थंबनेल न होने (has_custom_thumbnail: false) के कारण ब्राउज़ और चैनल पेज से इनिशियल सीटीआर शून्य रहा।",
+    "हुक सवालिया है लेकिन जवाब सबको पहले से पता है (गांधीजी/नमक सत्याग्रह), जिससे स्क्रोल-अवे रेट बढ़ गया।"
+   ]
+  },
+  {
+   "title": "सम्राट के कड़े कानून को कैसे तोड़ा इस भिक्षु ने? 📜",
+   "views": 10,
+   "likely_reasons": [
+    "हुक और टाइटल बहुत अमूर्त (vague) और अकादमिक हैं; दर्शक भिक्षु (ह्वेन त्सांग) के नाम या चेहरे से भावनात्मक जुड़ाव नहीं बना पाए।",
+    "7:00 AM IST का पब्लिश समय ऑडियंस एक्टिविटी के हिसाब से बहुत सुस्त था।",
+    "कोई विजुअल ट्रिगर या कस्टम थंबनेल नहीं था जिससे फीड में रुकने की वजह मिले।"
    ]
   },
   {
    "title": "क्या बिल्लियों ने पूरी जंग जितवा दी थी? 🐱",
    "views": 13,
    "likely_reasons": [
-    "Topic feels too niche or 'random' rather than 'impactful'",
-    "No custom thumbnail to visually explain the weird premise",
-    "Weak title hook that doesn't create a 'must-click' urgency"
+    "ऐतिहासिक संदर्भ साफ नहीं था, जिससे टॉपिक एक अजीबोगरीब जोक जैसा लगा और गंभीर हिस्ट्री ऑडियंस ने इग्नोर किया।",
+    "कस्टम थंबनेल अनुपस्थित था, जिससे ऑटो-जनरेटेड फ्रेम आकर्षक नहीं बन पाया।",
+    "11+ दिन बीतने के बाद भी केवल 13 व्यूज और 1.1 व्यूज/दिन स्पष्ट करता है कि यूट्यूब ने इसे टेस्ट बकेट से आगे नहीं धकेला।"
    ]
   },
   {
    "title": "चोल साम्राज्य ने गंगा को कैसे जीता? 🚩",
-   "views": 25,
+   "views": 29,
    "likely_reasons": [
-    "Specific regional history often struggles without a broader 'India' context hook",
-    "No custom thumbnail",
-    "Title is a direct question that feels like a history test"
+    "स्क्रिप्ट में '2500 किलोमीटर' का असली ड्रामा टाइटल में मिसिंग था; टाइटल साधारण हिस्ट्री क्लास जैसा था।",
+    "कोई कस्टम थंबनेल नहीं था, जिससे फीड में क्लिक करने का कोई विजुअल इंसेंटिव नहीं मिला।",
+    "स्क्रिप्ट का पेसिंग बहुत सपाट था—लगातार ऐतिहासिक नाम (इंद्ररथ, अरायण, धर्मपाल) गिनवाए गए जो शॉर्ट्स में रिटेंशन गिरा देते हैं।"
    ]
   },
   {
    "title": "पौधे धूप से अपना खाना कैसे बनाते हैं? 🌱",
    "views": 29,
    "likely_reasons": [
-    "Topic is too basic/educational (school level) for a 'Fact' channel",
-    "Low curiosity gap in the title",
-    "Duration (41s) is long for a topic everyone already knows"
-   ]
-  },
-  {
-   "title": "रोमन कंक्रीट अपनी दरारें खुद कैसे भर लेता है? 🏛️",
-   "views": 29,
-   "likely_reasons": [
-    "Topic is too technical/engineering-focused",
-    "Lack of visual hook in the title for a general audience",
-    "No custom thumbnail"
+    "यह 5वीं कक्षा की साइंस का टॉपिक (Photosynthesis) है, जो शॉर्ट्स के फैक्ट/मिस्ट्री दर्शकों के लिए बोरिंग और गैर-रोमांचक है।",
+    "65 दिन बाद भी केवल 29 व्यूज साबित करते हैं कि टॉपिक में ज़ीरो सर्च/सजेस्टेड अट्रैक्शन था।"
    ]
   }
  ],
  "what_works": [
-  "Comparative 'Top 5' or 'Ranking' videos (Powerful countries, Earning cities)",
-  "India vs China/World geopolitical tension topics",
-  "Custom thumbnails (present in almost all videos > 1,000 views)",
-  "Controversial or 'Extreme' figures (Kim Jong Un, Dashrath Manjhi)",
-  "English titles or Hindi titles with high-intensity emojis (😱, 😲, 🔥)"
+  "कस्टम थंबनेल का उपयोग: टॉप 10 में से 9 वीडियो में कस्टम थंबनेल था, जो 1,500 से 3,500+ व्यूज तक पहुंचे।",
+  "जियोपॉलिटिक्स, पावर-रैंकिंग और मॉडर्न भारत की तुलना: 'Top 5 Powerful देश', 'India's Highest-Earning Cities', 'India-China', और 'US vs North Korea' लगातार 1,500+ व्यूज लाते हैं।",
+  "रहस्य और युद्ध का कॉन्फ्लिक्ट: 'Mystery of the 1962 War' (2618 व्यूज, 29s) और 'War Fought Over One Pig' (63.1 v/d) साबित करते हैं कि अनोखे युद्ध और मिस्ट्री तेजी से वायरल होते हैं।",
+  "छोटी अवधि (29-40 सेकंड): 30 सेकंड के आसपास के वीडियो का व्यू वेलोसिटी और कम्प्लीशन रेट 50-60 सेकंड वालों की तुलना में अधिक है।"
  ],
  "diagnosis": {
-  "hook": "Recent hooks are too interrogative ('How did...?', 'Why did...?') which feels like a classroom. Top videos use 'Shock' hooks ('Highest Earning', 'Extreme Punishment').",
-  "buildup": "Videos under 100 views often lack a 'stakes' setup. They explain the fact but don't explain why the viewer should care about the outcome.",
-  "visuals": "There is a clear divide: videos with custom thumbnails succeed; those without (recent ones) are failing. The 'map' style worked for geography, but the new 'evidence board' needs to prove itself.",
-  "titles_topics": "Shift from 'General Interesting Facts' to 'Niche History' has caused a massive reach drop. The audience prefers broader, high-stakes Indian pride or global comparison topics.",
-  "other": "Publishing at 07:00 IST for Shorts is suboptimal for the Hindi demographic which peaks in the late afternoon and evening."
+  "hook": "कमजोर वीडियो में हुक या तो सपाट सवाल होते हैं ('क्या आप जानते हैं...') या पहले 2 सेकंड में ही दर्शक को पता चल जाता है कि यह इतिहास का लेक्चर है। मजबूत वीडियो में हुक सीधे ईगो, देशभक्ति या चौंकाने वाले आंकड़े पर हमला करता है।",
+  "buildup": "हालिया असफल वीडियो में कई अज्ञात राजाओं/स्थानों के नाम ठूंस दिए जाते हैं, जिससे दर्शक खो जाता है। विनर वीडियो में साधारण 'हम बनाम वे' या 'कमजोर बनाम महाबली' का एक सीधा संघर्ष (Conflict) होता है।",
+  "visuals": "नवंबर के मध्य से कस्टम थंबनेल पूरी तरह बंद कर दिए गए हैं। साथ ही, बोर्ड-एनीमेशन में अगर असली पुरातात्विक फुटेज, मैप्स या हाई-कंट्रास्ट चेहरे नहीं होंगे, तो वह स्थिर (static) और उबाऊ लगेगा।",
+  "titles_topics": "चैनल जब मॉडर्न जियोपॉलिटिक्स, वेपन्स और कमाई से हटकर 'पौधों का भोजन' या 'डच नौसेना' जैसी बहुत सूक्ष्म ऐतिहासिक घटनाओं पर गया, तो मास ऑडियंस ने देखना बंद कर दिया। टाइटल भी बहुत विनीत (polite) और किताबी हो गए हैं।",
+  "other": "लगातार सुबह 7 बजे पोस्ट करने से शुरुआती 1-2 घंटों में कोई एक्टिविटी नहीं मिलती, जिससे एल्गोरिदम वीडियो को डेड मानकर टेस्ट करना बंद कर देता है।"
  },
  "playbook": {
   "hook_rules": [
-   "Start with a visual or verbal 'Impossible Claim' (e.g., 'This 26-year-old destroyed an Empire')",
-   "Use 'You won't believe' or 'The secret reason' framing",
-   "First 3 seconds must show the most dramatic visual of the video",
-   "Address the viewer directly with 'Aapne kabhi socha hai?'",
-   "Avoid textbook questions; use 'Mystery' statements"
+   "पहले 2 सेकंड में 'क्या आपको पता है' जैसे घिसे-पिटे सवालों पर पूरी तरह पाबंदी लगाएं; सीधे एक असम्भव दावे या चौंकाने वाले दृश्य से शुरू करें।",
+   "हुक में नंबर या एक्सट्रीम कंट्रास्ट जोड़ें (उदा. '78 लोग बनाम पूरी ब्रिटिश फौज' न कि केवल घटना का नाम)।",
+   "स्क्रीन पर पहले 1.5 सेकंड में बोल्ड, 3-शब्दों का टेक्स्ट हुक पॉप-अप होना अनिवार्य है।",
+   "ऑडियो हुक में बैकग्राउंड साउंड इफेक्ट (Whoosh/Boom) और हाई-एनर्जी वॉयस मॉड्यूलेशन रखें।",
+   "शुरुआत में ही दांव (Stakes) तय करें कि अगर यह नहीं देखा तो दर्शक क्या मिस कर देगा।"
   ],
   "buildup_rules": [
-   "The 'But then...' moment: Introduce a conflict at 15 seconds",
-   "Use fast-paced sound effects for every visual transition",
-   "Keep the 'Evidence Board' elements moving constantly",
-   "Escalate the stakes: start small, end with a national/global impact"
+   "हर 4-5 सेकंड में कहानी में नया ट्विस्ट या नई बाधा (Obstacle) आनी चाहिए।",
+   "इतिहास के 2 से अधिक अपरिचित नामों (जनरलों/राजाओं) को न गिनाएं; केवल मुख्य नायक और विलेन पर फोकस रखें।",
+   "क्लाइमेक्स को वीडियो के 85% हिस्से (लगभग 45-50वें सेकंड) तक रोके रखें; समाधान पहले न दें।",
+   "पेसिंग तेज रखें: वॉयसओवर में कोई लंबा पॉज न हो और बैकग्राउंड स्कोर टेंशन बढ़ाने वाला हो।"
   ],
   "visual_rules": [
-   "Custom thumbnails are MANDATORY; use high-contrast text and a face or a map",
-   "Use 9:16 safe zones (avoid text behind UI elements)",
-   "New 'Documentary' style must use gritty, high-quality textures",
-   "Highlight key words in yellow/red subtitles"
+   "हर 2 से 2.5 सेकंड में विजुअल कट, कैमरा जूम या नया ग्राफिक एलिमेंट बदलें।",
+   "एविडेंस-बोर्ड स्टाइल में सिर्फ टेक्स्ट नहीं, बल्कि तीर (arrows), लाल घेरे (red circles) और हाईलाइट्स का डायनामिक मोशन होना चाहिए।",
+   "ऐतिहासिक पात्रों के चेहरे पर एक्सप्रेशंस (क्रोध, आश्चर्य) को जूम-इन करके दिखाएं।",
+   "हर शॉर्ट के लिए हाई-कंट्रास्ट और 3D जैसा दिखने वाला कस्टम थंबनेल लगाना अनिवार्य है।"
   ],
   "title_rules": [
-   "Max 50 characters for mobile readability",
-   "One 'Power Emoji' at the end (😱, 🇮🇳, 🚩)",
-   "Curiosity Gap: Mention a number and a result (e.g., '78 people vs British Empire')",
-   "Use Hindi (Devanagari) for the core emotional hook"
+   "टाइटल को 40-50 कैरेक्टर के बीच रखें ताकि मोबाइल स्क्रीन पर बिना कटे पूरा दिखे।",
+   "केवल एक हाई-इफेक्ट इमोजी का उपयोग करें (जैसे 😱, ⚔️, 🇮🇳)।",
+   "टाइटल में हमेशा संघर्ष या शॉक एलिमेंट सामने रखें (उदा. 'इस राजा ने 2500 KM पैदल चलकर...').",
+   "अधिकतम 2 प्रासंगिक हैशटैग लगाएं (उदा. #Shorts #TruFact), डिस्क्रिप्शन में कीवर्ड्स न भरें।"
   ],
   "topic_rules": [
-   "Focus on 'Indian Pride' or 'Unknown Bravery'",
-   "Connect historical events to modern-day relevance",
-   "Avoid 'Science 101' topics (like photosynthesis)"
+   "टॉपिक में 'National Pride', 'Unbelievable Military Tactics' या 'Geopolitical Shock' में से कम से कम एक तत्व होना चाहिए।",
+   "स्कूल की किताबों में रटे-रटाए टॉपिक्स (डांडी मार्च, प्रकाश संश्लेषण) से बचें; सिर्फ अनसुने टर्निंग पॉइंट्स चुनें।",
+   "टॉपिक ऐसा हो जिसे सुनते ही आम भारतीय दर्शक का पहला रिएक्शन 'अरे, ये कैसे हुआ?' हो।"
   ],
   "avoid": [
-   "Generic titles like '#darkhistory'",
-   "Educational topics that feel like homework",
-   "Publishing before 12:00 PM IST",
-   "Uploading without a custom thumbnail"
+   "कस्टम थंबनेल को छोड़ना।",
+   "अकादमिक या सामान्य ज्ञान की परीक्षा जैसे टॉपिक्स चुनना।",
+   "वीडियो के बीच में गैर-जरूरी ऐतिहासिक नामों और तारीखों की लिस्ट सुनाना।",
+   "सुबह 7 बजे का स्लॉट जब दर्शक सुस्त रहता है।",
+   "50 सेकंड से बड़ा वीडियो बनाना जब तक कि कहानी में भारी थ्रिल न हो।"
   ]
  },
  "journal": {
-  "observation": "चैनल के व्यूज में भारी गिरावट आई है। जब से हमने जनरल फैक्ट्स से हटकर गहरी ऐतिहासिक कहानियों (Untold India) पर फोकस किया है, दर्शक कम हो गए हैं।",
+  "observation": "आज के डेटा के अनुसार हालिया ऐतिहासिक वीडियोज 8 से 29 व्यूज के बीच अटके हुए हैं, जबकि चैनल का मीडियन 588 है। 30 नवंबर का वीडियो (8JdU8D2e5QI) अभी 1.9 दिन पुराना है और 15 व्यूज पर है, जिसे अभी जज करना जल्दबाजी होगी लेकिन ट्रेंड चिंताजनक है। बिना थंबनेल और अकादमिक टॉपिक्स के कारण सीटीआर पूरी तरह क्रैश हो चुका है।",
   "why_views_low": [
-   "थंबनेल का इस्तेमाल बंद कर देना सबसे बड़ी गलती है, जिससे CTR गिर गया है।",
-   "टॉपिक्स बहुत ज्यादा 'Educational' लग रहे हैं, 'Entertaining' नहीं।",
-   "सुबह 7 बजे का समय शॉर्ट्स के लिए सही नहीं है, ऑडियंस उस समय एक्टिव नहीं होती।",
-   "हुक में 'Curiosity' की जगह 'Information' दी जा रही है, जिससे लोग स्वाइप कर देते हैं।"
+   "नवंबर के सभी असफल वीडियोज में कस्टम थंबनेल गायब हैं (has_custom_thumbnail: false), जिससे फीड और ब्राउज दोनों से जीरो क्लिक्स मिले।",
+   "टॉपिक्स मास अपील वाले नहीं हैं; 'डांडी मार्च', 'बिल्लियां' और 'भिक्षु' जैसे विषयों में आधुनिक ऑडियंस के लिए कोई व्यक्तिगत या राष्ट्रीय सस्पेंस नहीं था।",
+   "सुबह 7 बजे का समय इनिशियल वेलोसिटी को खत्म कर रहा है क्योंकि यूट्यूब को पहले 2 घंटे में सिग्नल्स नहीं मिलते।",
+   "हुक में सीधे-सपाट सवाल पूछे जा रहे हैं जिनमें ड्रामा और विजुअल शॉक का अभाव है।"
   ],
   "fixes_for_next_video": [
-   "अगला वीडियो शाम 6:30 बजे पब्लिश करें जैसा कि नए प्लान में तय है।",
-   "एक हाई-कॉन्ट्रास्ट थंबनेल बनाएं जिसमें 'Shocking' विजुअल हो।",
-   "हुक को बदलें: 'चोल साम्राज्य ने गंगा को कैसे जीता?' की जगह 'वो राजा जिसने 2500km पैदल चलकर गंगा पर कब्जा किया' का प्रयोग करें।",
-   "वीडियो की शुरुआत में ही सबसे बड़ा 'Turning Point' दिखाएं।"
+   "अगला वीडियो शाम 18:30 IST पर ही पब्लिश करें और अनिवार्य रूप से एक हाई-कंट्रास्ट कस्टम थंबनेल लगाएं।",
+   "टॉपिक को 'अनसुने भारतीय पराक्रम/टर्निंग पॉइंट' पर लाएं जहाँ मजबूत विलेन और दांव पर लगी प्रतिष्ठा हो (जैसे कोई गुप्त मिशन या भयानक धोखा)।",
+   "हुक में सवाल पूछना बंद करें; पहले फ्रेम में ही 3-शब्दों का बोल्ड विजुअल पंच और शॉकिंग स्टेटमेंट दें।",
+   "स्क्रिप्ट से गैर-जरूरी तारीखें और नामों को काटकर केवल 35-40 सेकंड का तेज, थ्रिलर-पेस्ड कट तैयार करें।"
   ],
-  "last_fix_worked": "अभी कहना जल्दबाजी होगी (Too early), क्योंकि 29 नवंबर के बदलावों के बाद के वीडियो अभी सिर्फ 1-2 दिन पुराने हैं, लेकिन शुरुआती नंबर्स (10-24 व्यूज) बताते हैं कि थंबनेल के बिना ग्रोथ मुश्किल है।",
-  "check_next_time": "कल यह देखना होगा कि 18:30 IST वाले स्लॉट से 'Initial Spike' में कोई सुधार हुआ है या नहीं।"
+  "last_fix_worked": "अभी तय नहीं (Too early), क्योंकि 30 नवंबर वाला वीडियो (15 व्यूज) 2 दिन से कम पुराना है और डेटा दिखाता है कि वह गलती से सुबह 7 बजे ही डल गया था, शाम 18:30 वाला टेस्ट अभी शुरू होना बाकी है।",
+  "check_next_time": "कल यह ट्रैक करना है कि शाम 18:30 बजे कस्टम थंबनेल के साथ पब्लिश होने वाले नए वीडियो को पहले 12 घंटों में 100+ व्यूज का इनिशियल पुश मिलता है या नहीं।"
  }
 }
