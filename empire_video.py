@@ -247,31 +247,34 @@ def _ass_time(t):
     return f"{h}:{m:02d}:{sec:02d}.{c:02d}"
 
 
-def write_ass(story, path):
+def write_ass(story, path, full=False):
     cream, dark, red = "&H00D6EEF7", "&H000C1A2A", "&H002D31D0"
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n"
             "[V4+ Styles]\nFormat: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding\n"
             f"Style: Title,Anton,150,{cream},{cream},{dark},&H00000000,0,0,0,0,100,100,2,0,1,9,4,8,40,40,150,1\n"
             f"Style: Chip,Barlow Condensed,64,{cream},{cream},{dark},&H00000000,-1,0,0,0,100,100,4,0,1,6,2,8,40,40,500,1\n"
-            f"Style: Cap,Barlow Condensed,100,{cream},{cream},{dark},&H00000000,-1,0,0,0,100,100,1,0,1,8,3,8,40,40,1380,1\n"
+            + (f"Style: Cap,Barlow Condensed,92,{cream},{cream},{dark},&H00000000,-1,0,0,0,100,100,1,0,1,8,3,2,90,90,380,1\n" if full else
+               f"Style: Cap,Barlow Condensed,100,{cream},{cream},{dark},&H00000000,-1,0,0,0,100,100,1,0,1,8,3,8,40,40,1380,1\n") +
             f"Style: Brand,Barlow Condensed,56,{cream},{cream},{dark},&H00000000,-1,0,0,0,100,100,6,0,1,5,2,2,40,40,110,1\n\n"
             "[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n")
     ev = []
     D = story["D"]
-    ev.append(f"Dialogue: 0,{_ass_time(.25)},{_ass_time(D - .3)},Title,,0,0,0,,{{\\fad(300,300)}}{story['title'][0].upper()}\\N{{\\c{red}}}{story['title'][1].upper()}")
-    ev.append(f"Dialogue: 0,{_ass_time(.8)},{_ass_time(D - .3)},Chip,,0,0,0,,{{\\fad(300,300)}}{story['date_chip']}")
+    t_end = min(D - .3, 5.2) if full else D - .3            # full-screen picture: the headline only opens the video
+    ev.append(f"Dialogue: 0,{_ass_time(.25)},{_ass_time(t_end)},Title,,0,0,0,,{{\\fad(300,400)}}{story['title'][0].upper()}\\N{{\\c{red}}}{story['title'][1].upper()}")
+    ev.append(f"Dialogue: 0,{_ass_time(.8)},{_ass_time(t_end)},Chip,,0,0,0,,{{\\fad(300,400)}}{story['date_chip']}")
     for a, b, t in story["caps"]:
         ev.append(f"Dialogue: 1,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{t.replace(chr(10), ' ').upper()}")
-    ev.append(f"Dialogue: 0,{_ass_time(D - 3.0)},{_ass_time(D - .2)},Brand,,0,0,0,,{{\\fad(300,300)}}{story['brand'].upper()}")
+    if not full: ev.append(f"Dialogue: 0,{_ass_time(D - 3.0)},{_ass_time(D - .2)},Brand,,0,0,0,,{{\\fad(300,300)}}{story['brand'].upper()}")
     Path(path).write_text(head + "\n".join(ev) + "\n", encoding="utf-8")
 
 
-def compose_vertical(story, silent, audio, out_mp4, work, log=print):
+def compose_vertical(story, silent, audio, out_mp4, work, log=print, layout="blurpad"):
+    """layout "full": the film is already 1080x1920, only captions are added. "blurpad": a 16:9 film centred on a blurred copy."""
     from techcm import core
     fonts = core.unpack("fonts")
     work = Path(work).resolve(); silent = Path(silent).resolve(); audio = Path(audio).resolve()      # cwd changes below, so every path must be absolute
-    ass = work / "captions.ass"; write_ass(story, ass)
-    fc = ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=32:3,eq=brightness=-0.12:saturation=0.9[bg];"
+    ass = work / "captions.ass"; write_ass(story, ass, full=(layout == "full"))
+    fc = (f"[0:v]ass=captions.ass:fontsdir={fonts}[v]") if layout == "full" else ("[0:v]split[a][b];[a]scale=-2:1920,crop=1080:1920,boxblur=32:3,eq=brightness=-0.12:saturation=0.9[bg];"
           "[b]scale=1080:608:flags=lanczos[fg];[bg][fg]overlay=0:656[v0];"
           f"[v0]ass=captions.ass:fontsdir={fonts}[v]")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(silent), "-i", str(audio), "-filter_complex", fc, "-map", "[v]", "-map", "1:a",

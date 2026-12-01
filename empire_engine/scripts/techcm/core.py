@@ -39,7 +39,7 @@ except Exception as _e:                     # assets missing: carry on with syst
 import cairo  # noqa: E402
 import numpy as np  # noqa: E402
 
-W, H, FPS = 1920, 1080, 30
+W, H, FPS = int(os.environ.get("TECHCM_W", 1920)), int(os.environ.get("TECHCM_H", 1080)), 30      # TruFact: 1080 x 1920 for true 9:16
 TAU = math.tau
 
 # font roles -> bundled families (fontconfig falls back to a system font if one is missing)

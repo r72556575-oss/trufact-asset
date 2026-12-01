@@ -18,7 +18,7 @@ from .core import cairo
 from .water import stamp as _stamp
 
 RED = "#D0312D"
-WW, WH = 5000, 4100
+WW, WH = (5000, 4100) if W >= H else (3200, 5688)      # portrait (9:16) boards are tall
 SURF = dict(cork=("#8A6238", "#6E4B28"), map=("#16282A", "#0F1D1F"), paper=("#EAE3D2", "#D9CFB8"), dossier=("#2A2B2E", "#1B1C1E"),
             chalk=("#1E2A24", "#141C18"), digital=("#0B0D10", "#050608"))
 

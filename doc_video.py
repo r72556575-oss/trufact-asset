@@ -11,6 +11,7 @@ Same two entry points as the old atlas/empire modules, so generate.py / run_dail
 import os, sys, math, json
 from pathlib import Path
 
+os.environ["TECHCM_W"], os.environ["TECHCM_H"] = "1080", "1920"      # the engine renders true 9:16, no blur padding
 import empire_video as ev            # shared pieces: engine loader, captions, 9:16 layout
 
 ROLES = ev.ROLES
@@ -20,8 +21,9 @@ KINDS = ("photo", "polaroid", "doc", "news", "note")
 BOARDS = ("map", "paper", "dossier", "cork", "chalk", "digital")
 HATS = ("fedora", "cap", "turban")
 WIDTH = dict(photo=520, polaroid=520, doc=720, news=640, note=480)
-ZOOM = dict(photo=1.3, polaroid=1.25, doc=1.3, news=1.2, note=1.45)
-SLOTS = [(1300, 1450), (2750, 1150), (3850, 1850), (3500, 3050), (2300, 3250), (1000, 2850), (2300, 2050)]
+ZOOM = dict(photo=1.5, polaroid=1.45, doc=1.15, news=1.2, note=1.7)
+CX, CY = 1600, 2844                       # centre of the portrait board (3200 x 5688)
+SLOTS = [(1000, 800), (2200, 1500), (1000, 2200), (2200, 2900), (1000, 3600), (2200, 4300), (1600, 5000)]
 ROTS = [-5, 3, -3, 6, -4, 4, 2]
 
 
@@ -68,6 +70,13 @@ def make_story(script, starts, speech, total, brand="TruFact"):
         lo0, la0, lo1, la1 = [float(x) for x in r]
         if lo1 - lo0 >= 3 and la1 - la0 >= 3 and -180 <= lo0 < lo1 <= 180 and -90 <= la0 < la1 <= 90: region = [lo0, la0, lo1, la1]
     except Exception: pass
+    if region:
+        lo0, la0, lo1, la1 = region; clat = (la0 + la1) / 2; k = math.cos(math.radians(clat))
+        need_lat = (lo1 - lo0) * k / (1800 / 4688)                       # the portrait map rectangle is 1800 x 4688 board units
+        if need_lat > la1 - la0: m = (need_lat - (la1 - la0)) / 2; la0, la1 = max(-85, la0 - m), min(85, la1 + m)
+        else:
+            need_lon = (la1 - la0) * (1800 / 4688) / k; m = (need_lon - (lo1 - lo0)) / 2; lo0, lo1 = max(-179, lo0 - m), min(179, lo1 + m)
+        region = [lo0, la0, lo1, la1]
     if board == "map" and not region: board = "paper"
     ins = script.get("insert") if isinstance(script.get("insert"), dict) else {}
     base.update({"cards": cards, "board": board, "region": region, "year": int(y), "year_sub": _s(script.get("year_sub"), 34, True),
@@ -82,7 +91,7 @@ def make_story(script, starts, speech, total, brand="TruFact"):
 
 def build_film(story, work, voice_wav=None):
     ev._engine()
-    from techcm import Film, seg, smooth, lerp, clamp, text, flash, fs, rrect, ell, stroke
+    from techcm import Film, seg, smooth, lerp, clamp, text, flash, fs, rrect, ell, stroke, W, H
     from techcm import board as bd, empire as em, vintage as vt
     from techcm import FINISH
 
@@ -116,7 +125,7 @@ def build_film(story, work, voice_wav=None):
         else: o = B.card("note", x, y, WIDTH[k], lines=c["lines"], pin="tape", **kw)
         objs.append(o); pos.append((x, y)); zooms.append(ZOOM[k])
         beat_t, dur = s[i], sp[i]
-        if c["tag"]: B.tag(o, c["tag"], beat_t + .25 * dur, (90, -60) if x < 3000 else (-330, -70))
+        if c["tag"]: B.tag(o, c["tag"], beat_t + .25 * dur, (70, -90))
         if k in ("doc", "news", "note"):
             lines = c["lines"]
             def find(ph):
@@ -130,7 +139,7 @@ def build_film(story, work, voice_wav=None):
                     B.underline(o, ui, beat_t + .65 * dur, phrase=c["underline"], kind="hi" if k == "news" else "line")
             except Exception: pass
         if c["place"] and story["board"] == "map" and B.P:
-            pt = B.geo(c["place"]["lon"], c["place"]["lat"]); B.tag(pt, c["place"]["name"], beat_t + .35 * dur, (-300, 40) if x > 2500 else (60, 40))
+            pt = B.geo(c["place"]["lon"], c["place"]["lat"]); B.tag(pt, c["place"]["name"], beat_t + .35 * dur, (-260, 40) if pt[0] > CX else (50, 40))
         if i > 0:
             ax, ay = pos[i - 1]; dx, dy = x - ax, y - ay
             if abs(dx) >= abs(dy): ua, ub = ((.5, 0), (-.5, 0)) if dx > 0 else ((-.5, 0), (.5, 0))
@@ -142,7 +151,7 @@ def build_film(story, work, voice_wav=None):
             B.stamp(objs[i], c["stamp"], s[i] + .8 * sp[i], angle=-12, size=(96 if len(c["stamp"]) <= 7 else 74), u=((.12 if len(c["stamp"]) <= 7 else 0.0), .30)); nstamp += 1
 
     # ---- the camera: overview, then a visit to each card, then the pull-out for the network reveal
-    keys = [(0, 2500, 2050, .34, 0), (2.2, 2500, 2050, .36, 0)]
+    keys = [(0, CX, CY, .35, 0), (2.2, CX, CY, .36, 0)]
     last_t = 2.2
     for i in range(7):
         x, y = pos[i]; z = zooms[i]
@@ -153,7 +162,7 @@ def build_film(story, work, voice_wav=None):
         nxt = s[i + 1] - .4 if i < 6 else s[6] + .1
         keys.append((max(nxt, b + .6), x + (30 if i % 2 else -30), y + 20, z * 1.08, -1.5 if i % 2 == 0 else 1.5))
         last_t = keys[-1][0]
-    keys.append((s[6] + 1.5, 2500, 2050, .36, 0, "io")); keys.append((D + 1, 2500, 2050, .4, 0))
+    keys.append((s[6] + 1.5, CX, CY, .35, 0, "io")); keys.append((D + 1, CX, CY, .38, 0))
     clean = []
     for k in keys:                                  # strictly increasing times
         if clean and k[0] <= clean[-1][0] + .04: continue
@@ -168,15 +177,16 @@ def build_film(story, work, voice_wav=None):
         bd.year_card(ctx, f"{abs(story['year'])} BC" if story["year"] < 0 else story["year"], S.T, .3, 2.1, story["year_sub"] or None)
 
     GROUND = {"day": "#B89B62", "dawn": "#A98B6A", "dusk": "#8E7A56", "night": "#6A5A44", "storm": "#7B6A50"}[ins["mood"]]
+    HZ = int(H * .56)
 
     @film.scene(i0, i1, name="vintage insert", trans="iris", td=.8)
     @vt.silent()
     def insert(ctx, t, S):
-        em.backdrop(ctx, t, ins["mood"], 820, GROUND, cam_x=t * 60)
-        em.skyline(ctx, 1500 - t * 25, 700, .8, ins["setting"], "#6E6048", .6)
-        em.army(ctx, 260 + t * 130, 965, 7, t, ins["hero"], rows=2, gap=100, s=.66, march=True, banner=em.RED)
-        em.army(ctx, 1720 - t * 18, 945, 7, t, ins["foe"], rows=2, gap=96, s=.62, march=False, flip=True, banner=em.BLUE)
-        em.smoke(ctx, 1450 - t * 18, 700, t, 0.8, 1.6, drift=-60, c="#C9B58C", life=1.4)
+        em.backdrop(ctx, t, ins["mood"], HZ, GROUND, cam_x=t * 60)
+        em.skyline(ctx, W * .72 - t * 18, HZ - 140, .85, ins["setting"], "#6E6048", .6)
+        em.army(ctx, W - 250 - t * 10, int(H * .66), 6, t, ins["foe"], rows=2, gap=84, s=.55, march=False, flip=True, banner=em.BLUE)
+        em.army(ctx, 330 + t * 28, int(H * .84), 6, t, ins["hero"], rows=2, gap=100, s=.86, march=True, flip=False, banner=em.RED)
+        em.smoke(ctx, W * .62 - t * 18, HZ - 100, t, 0.8, 1.8, drift=-60, c="#C9B58C", life=1.4)
 
     @film.scene(i1, s[5], name="intertitle", trans="cut")
     def inter(ctx, t, S): vt.intertitle(ctx, [ln for ln in ins["inter"] if ln] or ["And then,", "everything changed."], t)
@@ -215,5 +225,5 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
     log(f"  documentary film: {film.frames} frames, {len(film.scenes)} scenes, {procs} jobs")
     film.render("silent.mp4", jobs=max(1, int(procs)), chunk=6.0, crf=22)
     film.audio("audio.wav")
-    ev.compose_vertical(story, Path(work) / "silent.mp4", Path(work) / "audio.wav", out_mp4, work, log)
+    ev.compose_vertical(story, Path(work) / "silent.mp4", Path(work) / "audio.wav", out_mp4, work, log, layout="full")
     return out_mp4
