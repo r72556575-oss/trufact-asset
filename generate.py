@@ -145,7 +145,7 @@ COACH_FILE = "playbook.json"
 JOURNAL_FILE, REPORT_FILE = "analysis_log.json", "analysis_latest.md"
 LEARN = ""
 CHANGES_LOG = ("2026-11-29: new niche 'Untold India & Turning Points' (before: war-jugaad and route-map stories), new Documentary evidence-board animation style (before: map / low-poly / cartoon styles), "
-               "60-second videos in 9:16. 2026-11-30: videos go public at 18:30 IST (before: 07:00 IST). Titles: short, curiosity-driven Hindi with one emoji; at most 2 hashtags.")
+               "60-second videos in 9:16. 2026-11-30: videos go public at 18:30 IST (before: 07:00 IST). Titles: short, curiosity-driven ENGLISH with one emoji; at most 2 hashtags.")
 
 def load_journal():
     try: return json.load(open(JOURNAL_FILE))
@@ -285,7 +285,7 @@ LEARNINGS FROM THIS CHANNEL'S REAL VIEW NUMBERS (apply them):
 {LEARN or 'none yet'}
 
 Return JSON with this exact shape:
-{{"title": "<Hindi (Devanagari) title, max 50 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
+{{"title": "<ENGLISH title (no Devanagari letters), max 70 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
   "description": "<2-3 Hindi sentences that tease the story and END WITH A QUESTION asking viewers to comment, then at most 2 hashtags (never an @handle)>",
   "tags": ["<10 short tags, mix of Hindi and English>"],
   "series": "<short Hindi series name if the story belongs to a mini-series with the recent videos, else an empty string>",
