@@ -6,7 +6,7 @@ Retry safety (same job): the story, the Hindi voice, the render and the hosted U
 never spends the Gemini quota twice; the upload itself is retried with long waits (Zapier says "throttled").
 
 Channel rules (from the owner's audit, 2026-11-26):
-  * title fully in Hindi + one emoji + a question; hook in the first 2 s is a question/shock, never "आज हम..."
+  * title fully in ENGLISH + one emoji (owner's rule, 2026-12-03); hook in the first 2 s is a question/shock, never "आज हम..."
   * every story differs from the last ones (hooks of recent videos are passed in, openings rotate)
   * every story is fact-checked against its Wikipedia source (editor pass); legend wording "कहा जाता है"; source in the description
   * like/stats are NOT hidden; every video goes into a playlist
@@ -15,7 +15,7 @@ Channel rules (from the owner's audit, 2026-11-26):
 """
 import os, json, time, asyncio, re, datetime
 import numpy as np
-import generate, doc_video as atlas
+import generate, doc_video as atlas, english_title
 
 OUT = generate.OUT
 log = generate.log
@@ -66,7 +66,7 @@ def gemini_text(body):
         if body["contents"][0]["parts"][0]["text"].startswith("You write a 60-second"):
             hooks = [t.get("hook") for t in generate.load_history().get("topics", [])[-8:] if t.get("hook")]
             extra = ("\n\nEXTRA CHANNEL RULES (mandatory, they override anything above):\n"
-                     "- TITLE: fully in Devanagari Hindi (names of people and places written in Devanagari), exactly ONE emoji, a direct question that ends with '?', max 60 characters.\n"
+                     "- TITLE: fully in ENGLISH (no Hindi or Devanagari letters at all; names of people and places in English spelling), exactly ONE emoji, curiosity-driven with a number or a shocking claim or a question, max 70 characters, no hashtags, it must not reveal the ending.\n"
                      "- HOOK (beat 1): a direct question or a shocking fact in the first two seconds. NEVER begin with a greeting or with 'आज हम', 'आज मैं', 'दोस्तों', 'नमस्कार', 'क्या आप जानते हैं'.\n"
                      "- VARIETY: these were the English hooks of the latest videos: " + json.dumps(hooks, ensure_ascii=False) + ". Use a clearly different opening pattern this time "
                      "(rotate between a direct question, a shocking number, a bold claim, a 'what if', a mystery) and a different story shape in beats 2-7 "
@@ -101,7 +101,7 @@ def _edit(s):
               "\n\nSCRIPT:\ntitle: " + s["title"] + "\ndescription: " + s["description"] + "\nbeats: " + json.dumps(beats, ensure_ascii=False) +
               "\n\nDo these checks and return JSON {\"title\": \"...\", \"description\": \"...\", \"beats\": [{\"n\": 1, \"hindi\": \"...\", \"english\": \"...\"}], \"issues\": [\"...\"]}. "
               "\"beats\" lists ONLY the beats you changed (empty list if none).\n"
-              "1. TITLE: fully in Devanagari Hindi (names transliterated into Devanagari), exactly ONE emoji, a direct question ending with '?', max 60 characters, does not reveal the trick. Return the old title unchanged if it already complies.\n"
+              "1. TITLE: fully in ENGLISH with no Hindi or Devanagari letters (names in English spelling), exactly ONE emoji, curiosity-driven with a number or a shocking claim or a question, max 70 characters, no hashtags, does not reveal the trick. Return the old title unchanged if it already complies.\n"
               "2. HOOK (beat 1): a direct question or a shocking fact, max 12 Hindi words; it must NEVER start with a greeting or with 'आज हम', 'आज मैं', 'दोस्तों', 'नमस्कार', 'क्या आप जानते हैं'. Change it only if it breaks this.\n"
               "3. FACT CHECK: compare every claim (names, dates, numbers, places, who did what) of every beat with the source text. If a claim is NOT in the source, is contradicted by it, or the source calls it a legend/tradition/uncertain, "
               "rewrite that beat so it is correct, or hedge it with 'कहा जाता है'. A rewritten beat has 15-24 Hindi words (all numbers and years written as Hindi words) and a faithful English translation (max 22 words, digits allowed).\n"
@@ -138,7 +138,7 @@ def make_script(hist):
     if os.path.exists(fn):
         log("resume: using the script from the earlier attempt")
         return json.load(open(fn))
-    s = _edit(_orig_make_script(hist))
+    s = english_title.fix(_edit(_orig_make_script(hist)), generate, log)
     json.dump(s, open(fn, "w"), ensure_ascii=False)
     return s
 generate.make_script = make_script
