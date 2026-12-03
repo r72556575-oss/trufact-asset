@@ -29,6 +29,8 @@ CHANNEL = "TruFact"
 NICHE = ("Untold India & Turning Points: little-known stories, turning points and surprises from India's history, geopolitics, science and society "
          "(for example the 1962 Battle of Rezang La, Operation Polo, Operation Trident 1971, Vikram Sarabhai and ISRO, the Azad Hind Fauj, the 1991 crisis, the Indus Valley). "
          "Format: 45-60 second high-retention Shorts with a clear hook, fast visual pacing and a strong ending loop. Consistency: ONLY this niche (no random lists of cars or gadgets).")
+TREND_DAYS = (2, 5)  # owner rule 2026-12-03: weekly mix = 5 of 7 videos from the Untold India niche queue, 2 of 7 (Wed, Sat) trend/date-linked history
+TREND_RULE = ("WEEKLY MIX (owner rule): TODAY IS A TREND/DATE DAY. Pick a story with a real history angle that connects to something in the news right now, or to an anniversary or special day around today's date. Stay inside India / geopolitics history and keep a big, shocking hook (impossible odds, a secret, a reversal, a surprising number). ")
 QUEUE_FILE = "topics_queue.json"          # the first topics, in order; when they are used up Gemini picks new ones in the same niche
 FONT_CANDS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
@@ -239,7 +241,7 @@ def make_script(hist):
     learn = performance_coach(rows, hist) if rows else ""
     LEARN = learn
     queued = None
-    for q_ in queue_candidates(hist):
+    for q_ in ([] if datetime.date.today().weekday() in TREND_DAYS else queue_candidates(hist)):
         for w_ in [q_["wiki"]] + list(q_.get("alt", [])):
             tt_, ee_ = wiki_extract(w_)
             log(f"  queue topic {q_['id']} {w_!r} -> {tt_!r}, {len(ee_ or '')} chars")
@@ -250,6 +252,7 @@ def make_script(hist):
         ctx = (f"CHANNEL DATA (for tone and audience only):\n{profile}\n\n") if profile else ""
         ask = (f"You choose the next 60-second YouTube Shorts story for the Hindi channel {CHANNEL}.\n{ctx}"
                f"CHANNEL NICHE (mandatory, stay inside it): {NICHE}\n"
+               f"{(TREND_RULE + 'Today is ' + str(datetime.date.today()) + '. ') if datetime.date.today().weekday() in TREND_DAYS else ''}"
                + (f"LEARNINGS FROM THE CHANNEL'S REAL NUMBERS (follow them when choosing): {learn}\n" if learn else "")
                + f"RECENT VIDEOS (title, series): {recent}. When it fits naturally, continue or complement one of these as a mini-series (3-4 linked videos, e.g. a war series or a freedom-struggle series).\n"
                "Suggest 10 English Wikipedia article titles for stories of this niche. Each must: "
