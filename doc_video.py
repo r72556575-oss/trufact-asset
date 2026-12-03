@@ -9,6 +9,7 @@ Same two entry points as the old atlas/empire modules, so generate.py / run_dail
     make_story(script, starts, speech, total, brand)   and   render_video(story, web, work, voice_wav, out_mp4, procs, log=...)
 """
 import os, sys, math, json
+import real_photo
 from pathlib import Path
 
 os.environ["TECHCM_W"], os.environ["TECHCM_H"] = "1080", "1920"      # the engine renders true 9:16, no blur padding
@@ -50,6 +51,7 @@ def make_story(script, starts, speech, total, brand="TruFact"):
             d["hat"] = c.get("hat") if c.get("hat") in HATS else ""
             d["art"] = c.get("art") if c.get("art") in ROLES else ""
             d["caption"] = _s(c.get("caption"), 24)
+            d["img"] = c.get("img") or ""
         elif kind == "doc":
             d.update(title=_s(c.get("title"), 22, True), date=_s(c.get("date"), 16, True), lines=_lines(c.get("lines"), 3, 28) or ["TOP SECRET"])
         elif kind == "news":
@@ -118,6 +120,8 @@ def build_film(story, work, voice_wav=None):
                     return draw
                 kw["draw"] = make_draw(art)
             else: kw["hat"] = c.get("hat") or None
+            if c.get("img"):
+                kw.pop("hat", None); kw["draw"] = real_photo.make_draw(c["img"])
             if k == "polaroid": kw["caption"] = c.get("caption") or None
             o = B.card(k, x, y, WIDTH[k], **kw)
         elif k == "doc": o = B.card("doc", x, y, WIDTH[k], title=c["title"], date=c["date"], lines=c["lines"], **kw)
