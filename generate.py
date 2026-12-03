@@ -2,7 +2,7 @@
 """TruFact daily Short generator.
 
 Hindi boy voice (Gemini TTS) + English captions + the "Documentary" 2D style (TechCM engine: evidence board with pinned cards, red marks,
-sepia silent-film insert, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 18:30 IST (6:30 PM).
+sepia silent-film insert, synthesized sound score), ~60 s vertical video, scheduled on YouTube for 15:00 IST (3 PM).
 Runs on GitHub Actions (see .github/workflows/daily.yml). Nothing needs to be typed by a human.
 """
 import os, sys, json, math, base64, time, random, wave, subprocess, datetime, re, asyncio
@@ -23,7 +23,7 @@ TTS_MODELS = [os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview")
 IMG_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
 TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
-PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 18, 30            # video goes public at 18:30 IST (6:30 PM); the workflow still builds and uploads at 03:00 IST
+PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 15, 0            # video goes public at 15:00 IST (3 PM, owner rule 2026-12-03); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
 NICHE = ("Untold India & Turning Points: little-known stories, turning points and surprises from India's history, geopolitics, science and society "
@@ -145,7 +145,7 @@ COACH_FILE = "playbook.json"
 JOURNAL_FILE, REPORT_FILE = "analysis_log.json", "analysis_latest.md"
 LEARN = ""
 CHANGES_LOG = ("2026-11-29: new niche 'Untold India & Turning Points' (before: war-jugaad and route-map stories), new Documentary evidence-board animation style (before: map / low-poly / cartoon styles), "
-               "60-second videos in 9:16. 2026-11-30: videos go public at 18:30 IST (before: 07:00 IST). Titles: short, curiosity-driven ENGLISH with one emoji; at most 2 hashtags.")
+               "60-second videos in 9:16. 2026-12-03: videos go public at 15:00 IST (3 PM) (before: 18:30 IST). Titles: short, curiosity-driven ENGLISH with one emoji; at most 2 hashtags.")
 
 def load_journal():
     try: return json.load(open(JOURNAL_FILE))
