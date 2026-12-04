@@ -1,110 +1,184 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "weak_videos": [
   {
    "title": "78 लोग और ब्रिटिश साम्राज्य की हार? 😱",
    "views": 8,
    "likely_reasons": [
-    "Published at 7:00 AM IST which has zero audience velocity for this channel.",
-    "Topic (Dandi March) feels like a school history lesson rather than a thriller.",
-    "The hook 'Can 78 people...' is a cliché historical question that lacks immediate visual shock."
+    "Published at 7:00 AM IST where initial Shorts feed activity is dead low",
+    "Passive textbook topic (Dandi March) framed without intense conflict or geopolitical stakes",
+    "Hindi question title lacks urgent high-stakes hook words"
    ]
   },
   {
    "title": "क्या बिल्लियों ने पूरी जंग जितवा दी थी? 🐱",
    "views": 13,
    "likely_reasons": [
-    "Topic is too niche and 'cute' for an audience that responds to high-stakes geopolitics.",
-    "7:00 AM publishing time killed the initial push.",
-    "Thumbnail/Title combo failed to establish the 'War' gravity."
+    "Niche trivia topic disconnected from core channel audience interest (Indian military/power)",
+    "Title reads like obscure trivia rather than an epic clash",
+    "Weak initial push due to morning 7:00 AM publish slot"
    ]
   },
   {
    "title": "सम्राट के कड़े कानून को कैसे तोड़ा इस भिक्षु ने? 📜",
    "views": 13,
    "likely_reasons": [
-    "Academic topic (Xuanzang) lacks 'Mass Appeal' or 'National Pride' triggers.",
-    "The word 'Monk' (भिक्षु) in the title has low click-intent for Shorts viewers.",
-    "Zero initial velocity due to the 7 AM slot."
+    "Xuanzang pilgrimage topic feels academic and slow-paced",
+    "Vague hook with no recognizable stakes or national pride angle",
+    "47-second pacing without dramatic escalation"
    ]
   },
   {
-   "title": "क्या ये लड़का एक महान साम्राज्य की नींव रख सकता था? 🚩",
+   "title": "क्या  ये लड़का एक महान साम्राज्य की नींव रख सकता था? 🚩",
    "views": 18,
    "likely_reasons": [
-    "Title is too vague; 'This boy' doesn't create enough curiosity compared to 'Shivaji'.",
-    "7:00 AM slot failure.",
-    "The script hook was too biographical, lacking a 'Turning Point' moment in the first 2 seconds."
+    "Vague title hiding Shivaji's name fails to trigger instant intrigue or pride",
+    "Full 60-second runtime creates drag without early punchy conflict beats",
+    "Low morning engagement window at 7:00 AM IST"
+   ]
+  },
+  {
+   "title": "तेरह जहाज़ बनाम एक सौ तैंतीस! एडमिरल यी ने जंग कैसे जीती? 🌊",
+   "views": 22,
+   "likely_reasons": [
+    "Foreign historical figure (Admiral Yi) has near-zero organic resonance with core Indian audience",
+    "Clunky Devanagari numerals in title hurt fast readability on mobile feeds"
+   ]
+  },
+  {
+   "title": "26 साल के सेनापति ने कैसे हिला दिया पूरा साम्राज्य? 😱",
+   "views": 27,
+   "likely_reasons": [
+    "Hannibal's campaign framed anonymously with no recognizable anchor for viewers",
+    "Question hook lacks immediate shock value compared to India-centric geopolitical power topics"
+   ]
+  },
+  {
+   "title": "रोमन कंक्रीट अपनी दरारें खुद कैसे भर लेता है? 🏛️",
+   "views": 29,
+   "likely_reasons": [
+    "Dry material science topic deviating completely from high-adrenaline power/conflict content",
+    "Academic explanatory tone that triggers quick feed swipes"
+   ]
+  },
+  {
+   "title": "पौधे धूप से अपना खाना कैसे बनाते हैं? 🌱",
+   "views": 31,
+   "likely_reasons": [
+    "Basic primary school biology question entirely unsuited for documentary/power audience",
+    "Zero suspense or curiosity gap"
+   ]
+  },
+  {
+   "title": "चोल साम्राज्य ने गंगा को कैसे जीता? 🚩",
+   "views": 33,
+   "likely_reasons": [
+    "Flat academic phrasing 'कैसे जीता?' sounds like history homework",
+    "Slow chronological buildup instead of highlighting the massive 2500km conquest upfront"
+   ]
+  },
+  {
+   "title": "मिट्टी की दीवार ने मुग़ल सेना को कैसे रोका? 🧱",
+   "views": 59,
+   "likely_reasons": [
+    "Lacks immediate character or event specificity",
+    "7:00 AM IST upload slot starved the video of early velocity"
+   ]
+  },
+  {
+   "title": "सिर्फ़ इक्कीस हज़ार रुपये से टाटा साम्राज्य कैसे बना? 🏭",
+   "views": 58,
+   "likely_reasons": [
+    "Generic corporate origin story lacking urgent war/geopolitical drama",
+    "Low long-term search interest due to saturated topic"
+   ]
+  },
+  {
+   "title": "बुर्ज ख़लीफ़ा का नाम क्यों बदला गया? 🏙️",
+   "views": 76,
+   "likely_reasons": [
+    "Mild architectural trivia with low emotional investment",
+    "Absence of high stakes or dramatic tension"
+   ]
+  },
+  {
+   "title": "कोलाचेल में स्थानीय गोताखोरों ने डच नौसेना को कैसे हराया? ⚓",
+   "views": 81,
+   "likely_reasons": [
+    "Regional history framed with cumbersome phrasing",
+    "Published at 7:00 AM IST limiting initial feed impressions"
    ]
   }
  ],
  "what_works": [
-  "Modern Military History (1962, 1971) performs 10x better than Ancient History.",
-  "Publishing between 15:00 and 18:30 IST significantly increases views_per_day.",
-  "Custom Thumbnails are mandatory; videos without them (like Axolotl or Burj Khalifa) stagnate.",
-  "Geopolitical 'Vs' topics (India vs China, USA vs North Korea) are the channel's strongest pillars.",
-  "High-stakes '1 vs Many' hooks (Rezang La) generate the highest daily velocity (86.2 views/day)."
+  "High-stakes military and geopolitical showdowns involving India (Top performers: Top 5 Powerful Countries at 3,571 views, 1962 War at 2,619 views, India's Maritime Boundary at 2,318 views)",
+  "Contrasting power dynamics (e.g., India vs China, US vs North Korea, small force overcoming huge adversary)",
+  "Publishing at 15:00 IST or evening slots, yielding much higher views-per-day velocity (Operation Polo at 156.9 vpd, Rezang La at 60.8 vpd)",
+  "Short, punchy English titles paired with bold curiosity and high-impact emojis (e.g., 'Mystery of the 1962 War 🇮🇳🌑', 'India's Highest-Earning Cities 😲')",
+  "Tight 30 to 35 second runtimes keeping narrative velocity fast and preventing mid-video viewer fatigue"
  ],
  "diagnosis": {
-  "hook": "Previous hooks were 'Information-first'. Successful hooks are 'Conflict-first' (e.g., 120 soldiers vs 1000).",
-  "buildup": "Too many dates and names in the middle section lead to drop-offs. The audience wants the 'How' and 'Result', not a timeline.",
-  "visuals": "The new 'Evidence-board' style is working, but needs more 'Red Circles' and 'Motion' to keep the eye busy.",
-  "titles_topics": "Hindi titles for history feel 'Educational'. English titles for history feel 'Cinematic/Documentary'.",
-  "other": "The 7:00 AM publishing time was the single biggest factor in the recent view crash."
+  "hook": "Weak videos rely on passive interrogative questions ('कैसे हुआ?', 'क्यों बदला?') or academic background facts. High-performing videos throw the viewer directly into extreme tension, asymmetric conflict (120 vs 1,000), or bold geopolitical claims within the first 2 seconds.",
+  "buildup": "Underperforming scripts follow chronological textbook timelines (dates, march distances, treaties), killing Shorts pacing. Successful narratives build suspense by stacking impossible odds, sudden turnarounds, and intense conflict beats before revealing the outcome.",
+  "visuals": "Abstract or static map and cartoon imagery fail to maintain eye retention. Dynamic evidence-board treatments with fast kinetic zooms, glowing territorial borders, high-contrast document reveals, and frequent focal shifts every 2 seconds are essential.",
+  "titles_topics": "Textbook history (Dandi march, Xuanzang, Roman concrete, cat battles) gets sub-50 views. Mass engagement comes exclusively from modern Indian power, critical wars (1962, 1971, Operation Polo), and decisive sovereign turning points titled in crisp English with high stakes.",
+  "other": "Morning release times (7:00 AM IST) consistently suppressed initial algorithm distribution across all November tests. The move to 15:00 IST has sharply revived initial day-1 and day-2 velocity."
  },
  "playbook": {
   "hook_rules": [
-   "No dates or years in the first 3 seconds.",
-   "Start with an 'Impossible' situation (e.g., '3 small boats vs a whole Navy').",
-   "Use high-contrast text overlays on the first frame.",
-   "Voiceover must start at 0.0s with a high-energy claim.",
-   "Show the 'Villain' or the 'Threat' immediately."
+   "Open with an impossible asymmetric conflict or shocking claim within the first 2 seconds (e.g., 'Three tiny boats against an entire naval base').",
+   "Never open with calendar dates, years, or textbook biographical introductions.",
+   "Anchor the visual frame instantly on a high-contrast battle map, classified dossier, or red alert marker.",
+   "State the catastrophic stakes immediately: what was about to be lost, invaded, or destroyed.",
+   "Keep the spoken opening hook under 8 words in crisp, punchy audio delivery."
   ],
   "buildup_rules": [
-   "Visual change every 1.5 to 2 seconds.",
-   "Use 'Evidence Board' lines to connect facts visually.",
-   "Remove 50% of names/dates from the script.",
-   "Focus on the 'Sacrifice' or 'Genius Move' that changed the outcome."
+   "Target a total video length strictly between 30 and 35 seconds to maximize completion rate.",
+   "Structure every script into 3 rapid beats: The Imminent Threat, The Asymmetric Counter-Move, and The Decisive Climax.",
+   "Eliminate historical filler such as administrative names, minor treaty dates, and side routes.",
+   "Escalate the tension at the 15-second mark with a major turning point or unexpected tactical shock."
   ],
   "visual_rules": [
-   "Every map must have motion (zoom-in or pan).",
-   "Use red/yellow highlights for key areas of interest.",
-   "Maintain the 9:16 'Safe Zone' for all text.",
-   "Add subtle film grain or 'Top Secret' overlays for the documentary feel."
+   "Enforce visual motion or camera push-in every 1.5 to 2 seconds to eliminate dead frames.",
+   "Use evidence-board documentary elements: harsh red pushpins, connecting thread lines, and redacted dossier stamps.",
+   "Display key data points, troop numbers, or geographic names as bold on-screen typography.",
+   "Utilize high-contrast darkened map palettes highlighted by glowing neon territory boundaries."
   ],
   "title_rules": [
-   "English only, max 5-7 words.",
-   "One 'Shock' emoji at the end.",
-   "Use power words: 'Destroyed', 'Secret', 'Impossible', 'Betrayal'.",
-   "Max 2 hashtags (e.g., #UntoldIndia #History)."
+   "Write titles in short, punchy English naming India or an Indian landmark/event specifically.",
+   "Pose an urgent curiosity-driven question or high-stakes statement under 50 characters.",
+   "Incorporate exactly one high-context emoji (e.g., 🇮🇳, ⚔️, 🔥, 😱).",
+   "Include no more than two hyper-relevant hashtags (e.g., #Shorts #India)."
   ],
   "topic_rules": [
-   "Focus on 1900-present day Indian Turning Points.",
-   "High-stakes military operations or 'Secret' diplomatic wins.",
-   "Avoid 'General Science' or 'Ancient Monks' unless there is a 'War' angle."
+   "Focus exclusively on 'India vs Adversary' defense encounters, classified operations, or critical national turning points.",
+   "Select stories featuring extreme odds (tiny unit vs massive force, secret strike against heavily defended base).",
+   "Completely reject general biology, ancient architecture trivia, and non-Indian foreign historical biographies."
   ],
   "avoid": [
-   "Publishing before 15:00 IST.",
-   "Generic titles like 'Top 5 Facts'.",
-   "Static images without zoom/motion.",
-   "Biographical scripts that feel like a Wikipedia summary."
+   "Never publish at 7:00 AM IST; keep strictly to the optimized 15:00 IST slot.",
+   "Never make, upload, or recommend custom thumbnails as per strict channel policy.",
+   "Do not exceed 40 seconds in total video duration.",
+   "Avoid dry academic phrasing like 'कैसे हुआ?', 'इतिहास', or general school curriculum topics.",
+   "Avoid scripts bogged down by precise calendar years (e.g., '1019 AD', '1882 Act') instead of dramatic storytelling."
   ]
  },
  "journal": {
-  "observation": "डेटा से साफ है कि 7 AM वाले स्लॉट ने 'Untold India' सीरीज की कमर तोड़ दी थी। लेकिन 15:00 और 18:00 बजे वाले नए वीडियो (Rezang La, Operation Trident) ने 50-80 व्यूज/दिन की रफ़्तार पकड़ ली है, जो रिकवरी का संकेत है।",
+  "observation": "डेटा स्पष्ट दिखाता है कि सामान्य इतिहास, विज्ञान और 7:00 AM के अपलोड्स 8 से 35 व्यूज पर पूरी तरह फ्लॉप रहे हैं। वहीं 15:00 और 18:00 IST पर पोस्ट किए गए भारतीय युद्ध और ऑपरेशन वाले वीडियोज (Rezang La 60.8 vpd, Operation Polo 156.9 vpd) बेहतरीन शुरुआती गति दिखा रहे हैं। 2 दिन से पुराने वीडियोज में वॉर और जियोपॉलिटिक्स ही चैनल के स्पष्ट विनर्स हैं।",
   "why_views_low": [
-   "7:00 AM पब्लिशिंग टाइम की वजह से यूट्यूब एल्गोरिदम को कोई शुरुआती सिग्नल नहीं मिला।",
-   "अकादमिक टॉपिक्स (जैसे साबरमती, भिक्षु) शॉर्ट्स की 'Entertainment-seeking' ऑडियंस को बोर कर रहे हैं।",
-   "बिना थंबनेल वाले वीडियो (has_custom_thumbnail: false) ब्राउज फीचर में पूरी तरह फेल हो रहे हैं।",
-   "हुक में 'सवाल' पूछना दर्शकों को रोकने के लिए काफी नहीं है, उन्हें 'शॉक' चाहिए।"
+   "सुबह 7:00 बजे पब्लिश करने से यूट्यूब फीड में शुरुआती 2 घंटों की आवश्यक व्यू-वेलोसिटी पूरी तरह खत्म हो गई।",
+   "अकादमिक और सामान्य ज्ञान वाले टॉपिक्स (पौधे, रोमन कंक्रीट, विदेशी इतिहास) में मास ऑडियंस का कोई जुड़ाव नहीं था।",
+   "शीर्षकों में 'कैसे जीता?' और 'क्या हुआ था?' जैसे धीमे और किताबी सवाल दर्शकों में उत्सुकता जगाने में नाकाम रहे।",
+   "वीडियो की लंबाई 45-60 सेकंड होने और तारीखों से भरी स्क्रिप्ट के कारण व्यूअर ड्रॉप-ऑफ जल्दी हुआ।"
   ],
   "fixes_for_next_video": [
-   "अगला वीडियो ठीक 15:00 IST पर पब्लिश करें और टाइटल पूरी तरह English में रखें (जैसे: 'The Secret Indian Spy in Pakistan 🕵️‍♂️')।",
-   "हुक में तारीख की जगह सीधा 'Stakes' बताएं: 'He was 20km inside enemy lines with zero backup!'",
-   "थंबनेल में एक धुंधली पुरानी फोटो और उस पर बड़े लाल अक्षरों में 'SECRET' या 'TRAP' लिखें।",
-   "स्क्रिप्ट से 1962/1971 जैसे सालों को हटाकर केवल 'The War' शब्द का इस्तेमाल करें।"
+   "अगला वीडियो ठीक 15:00 IST पर पब्लिश करें और उसकी अवधि सख्ती से 30-35 सेकंड रखें।",
+   "टाइटल को पूरी तरह संक्षिप्त English में रखें जिसमें India का नाम, एक जिज्ञासा-भरा सवाल और 1 इमोजी हो (जैसे: 'Did India Stop a Secret Invasion? 🇮🇳 #Shorts')।",
+   "हुक में तारीखें छोड़ें और पहले 2 सेकंड में 'असंभव संकट' या 'बड़ा खतरा' बोलकर कहानी शुरू करें।",
+   "एविडेंस-बोर्ड स्टाइल में हर 2 सेकंड पर रेड-लाइन ज़ूम और मैप ट्रांज़िशन दें ताकि स्क्रीन कभी स्थिर न लगे।",
+   "कस्टम थंबनेल बिल्कुल न बनाएं और न जोड़ें, केवल इन-बिल्ट फ्रेम और ऑटो-फीड पर ध्यान दें।"
   ],
-  "last_fix_worked": "हाँ, सुधार दिख रहा है! 1 दिसंबर (Rezang La) और 2 दिसंबर (Karachi) के वीडियो पिछले 10 दिनों के मुकाबले 10 गुना ज्यादा 'Views per day' (53-86) ला रहे हैं।",
-  "check_next_time": "कल यह देखना है कि 15:00 IST वाले स्लॉट से 'Operation Trident' वीडियो 200 व्यूज का आंकड़ा पार करता है या नहीं।"
+  "last_fix_worked": "हाँ, 15:00 IST स्लॉट और हाई-स्टेक्स वॉर टॉपिक्स ने काम किया है; 3 दिसंबर का Operation Polo वीडियो 1.5 दिन में 156.9 व्यूज/दिन की रिकॉर्ड रफ्तार पर है (हालांकि 2 दिन से कम होने के कारण अंतिम निष्कर्ष जल्दबाजी होगी), और Rezang La ने 200+ व्यूज पार कर लिए हैं।",
+  "check_next_time": "कल यह देखना है कि 15:00 IST वाले स्लॉट पर पब्लिश 30-35 सेकंड का नया वीडियो पहले 24 घंटों में 150+ व्यूज की वेलोसिटी को बरकरार रख पाता है या नहीं।"
  }
 }
