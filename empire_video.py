@@ -260,8 +260,8 @@ def write_ass(story, path, full=False):
     ev = []
     D = story["D"]
     t_end = min(D - .3, 5.2) if full else D - .3            # full-screen picture: the headline only opens the video
-    ev.append(f"Dialogue: 0,{_ass_time(.25)},{_ass_time(t_end)},Title,,0,0,0,,{{\\fad(300,400)}}{story['title'][0].upper()}\\N{{\\c{red}}}{story['title'][1].upper()}")
-    ev.append(f"Dialogue: 0,{_ass_time(.8)},{_ass_time(t_end)},Chip,,0,0,0,,{{\\fad(300,400)}}{story['date_chip']}")
+    if not full: ev.append(f"Dialogue: 0,{_ass_time(.25)},{_ass_time(t_end)},Title,,0,0,0,,{{\\fad(300,400)}}{story['title'][0].upper()}\\N{{\\c{red}}}{story['title'][1].upper()}")
+    if not full: ev.append(f"Dialogue: 0,{_ass_time(.8)},{_ass_time(t_end)},Chip,,0,0,0,,{{\\fad(300,400)}}{story['date_chip']}")
     for a, b, t in story["caps"]:
         ev.append(f"Dialogue: 1,{_ass_time(a)},{_ass_time(b)},Cap,,0,0,0,,{t.replace(chr(10), ' ').upper()}")
     if not full: ev.append(f"Dialogue: 0,{_ass_time(D - 3.0)},{_ass_time(D - .2)},Brand,,0,0,0,,{{\\fad(300,300)}}{story['brand'].upper()}")

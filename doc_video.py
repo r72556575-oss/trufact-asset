@@ -178,7 +178,7 @@ def build_film(story, work, voice_wav=None):
     @film.scene(0, i0, name="board")
     def board_a(ctx, t, S):
         B.draw(ctx, S.T, cam, dim=.9 * (1 - seg(S.T, 1.6, 2.4)))
-        bd.year_card(ctx, f"{abs(story['year'])} BC" if story["year"] < 0 else story["year"], S.T, .3, 2.1, story["year_sub"] or None)
+        pass  # owner rule 2026-12-05: no opening year/place card
 
     GROUND = {"day": "#B89B62", "dawn": "#A98B6A", "dusk": "#8E7A56", "night": "#6A5A44", "storm": "#7B6A50"}[ins["mood"]]
     HZ = int(H * .56)
@@ -203,7 +203,7 @@ def build_film(story, work, voice_wav=None):
     @film.scene(s[7], D, name="end title", trans="cut")
     def end(ctx, t, S):
         T = S.T; B.draw(ctx, T, cam, dim=1.0)
-        bd.end_title(ctx, story["end_title"], T, s[7], f"{story['brand'].upper()}  *  A NEW STORY EVERY DAY")
+        bd.end_title(ctx, story["end_title"], T, s[7], f"{story['brand'].upper()}  *  COMMENT YOUR ANSWER")
 
     # ---- sound
     film.bed("drone", 0, i0, .7).bed("pulse", s[1], i0, .45).bed("projector", i0, s[5], .8).bed("drone", s[5], D, .8)

@@ -520,7 +520,8 @@ def main():
     log("TITLE:", script["title"])
     if os.environ.get("ANALYZE_ONLY") == "1":
         log("BEATS:", json.dumps([b["english"] for b in script["beats"]], ensure_ascii=False)); log("analysis only: stopping before the video"); return
-    cta = {"hindi": "ऐसे ही हैरान करने वाली कहानियों के लिए, ट्रू फैक्ट को फ़ॉलो करें।", "english": f"Follow {CHANNEL} for a new story every day!"}
+    # owner rule 2026-12-05: never end with 'follow TruFact'; the last beat asks viewers to comment (engine needs 8 beats)
+    cta = {"hindi": "आपको क्या लगता है? अपना जवाब कमेंट में ज़रूर बताइए।", "english": "What do you think? Tell us your answer in the comments!"}
     beats = script["beats"] + [cta]
     segs = build_voice(beats)
     speech_sec = [len(s) / SR for s in segs]
