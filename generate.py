@@ -23,6 +23,7 @@ TTS_MODELS = [os.environ.get("GEMINI_TTS_MODEL", "gemini-3.1-flash-tts-preview")
 IMG_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
 TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
+CHANNEL_ID = "UCHAPwr7m6QRmqvf7sngCPbg"; PIN_COMMENT = ""   # PIN_COMMENT is filled from script["pin_comment"] in publish()
 PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 15, 0            # video goes public at 15:00 IST (3 PM, owner rule 2026-12-03); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
@@ -293,6 +294,7 @@ LEARNINGS FROM THIS CHANNEL'S REAL VIEW NUMBERS (apply them):
 Return JSON with this exact shape:
 {{"title": "<ENGLISH title (no Devanagari letters), max 70 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
   "description": "<2-3 Hindi sentences that tease the story and END WITH A QUESTION asking viewers to comment, then at most 2 hashtags (never an @handle)>",
+  "pin_comment": "<the BEST pin comment for this video, in Hinglish (Roman script) with 1-2 emojis: one short engaging question about the story that makes viewers answer in the comments (e.g. Haan ya Na, or choose between two options), max 200 chars, no links, no @handle, does not reveal the ending>",
   "tags": ["<10 short tags, mix of Hindi and English>"],
   "series": "<short Hindi series name if the story belongs to a mini-series with the recent videos, else an empty string>",
   "title_lines": ["<English headline line 1, max 14 characters, e.g. Rezang La's>", "<English headline line 2, max 14 characters, e.g. Last Stand>"],
@@ -498,10 +500,22 @@ async def zapier_upload(args, pub=None):
                     "url": "https://www.googleapis.com/youtube/v3/videos", "body": json.dumps({"id": vid, "status": status})}})
                 log("  hide-stats update:", " ".join(getattr(x, "text", "") for x in r2.content)[:400])
             except Exception as e: log("  hide-stats update failed (video is still uploaded):", e)
+            # owner rule 2026-12-06: post the best pin comment on every upload (the API cannot pin; the owner pins it in Studio)
+            pc = (PIN_COMMENT or "").strip()
+            if pc:
+                try:
+                    r3 = await c.call_tool("execute_zapier_write_action", {"action": "_zap_raw_request", "selected_api": "YouTubeV4CLIAPI", "params": {
+                        "fail_on_errors": "true", "method": "POST", "querystring": {"part": "snippet"},
+                        "url": "https://www.googleapis.com/youtube/v3/commentThreads",
+                        "body": json.dumps({"snippet": {"channelId": CHANNEL_ID, "videoId": vid, "topLevelComment": {"snippet": {"textOriginal": pc[:300]}}}})}})
+                    log("  pin comment posted:", " ".join(getattr(x, "text", "") for x in r3.content)[:300])
+                except Exception as e: log("  pin comment failed (video is still uploaded):", e)
         else: log("  could not read the video id from the answer")
         return txt
 
 def publish(path, script):
+    global PIN_COMMENT
+    PIN_COMMENT = script.get("pin_comment") or "Aapko kya lagta hai? Apna jawab comment mein zaroor likho 👇"
     url = host_video(path); pub = next_publish_utc(); log("video url:", url, "| publishAt", pub)
     args = {"title": script["title"][:95], "description": script["description"] + f"\n\nHindi narration, English captions.\n#Shorts",
             "tags": script.get("tags", [])[:12] + ["Shorts"], "privacy_status": "private", "publish_at": pub,
