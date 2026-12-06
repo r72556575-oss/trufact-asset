@@ -99,7 +99,7 @@ def build_film(story, work, voice_wav=None):
 
     D, s, sp = story["D"], story["s"], story["sp"]
     cards = story["cards"]
-    film = Film(finish=dict(FINISH["board"], post=bd.glitch_post([s[7]])), fade_in=.6, fade_out=.9, workdir=Path(work))
+    film = Film(finish=dict(FINISH["board"], post=bd.glitch_post([s[7]])), fade_in=.01, fade_out=.9, workdir=Path(work))   # no black fade-in: first frame must already show the video
     B = bd.Board(story["board"], region=story["region"], finale=s[6])
     ins = story["insert"]
     i0, i1 = s[4] + .6, max(s[5] - 1.3, s[4] + 2.6)
@@ -107,7 +107,7 @@ def build_film(story, work, voice_wav=None):
     # ---- cards, marks, tags, strings: one per beat, each at a fixed place on the board
     objs, pos, zooms = [], [], []
     for i, c in enumerate(cards):
-        x, y = SLOTS[i]; k = c["kind"]; t0 = 1.6 if i == 0 else s[i] - .2
+        x, y = SLOTS[i]; k = c["kind"]; t0 = .4 if i == 0 else s[i] - .2
         kw = dict(rot=ROTS[i], t0=t0)
         if k in ("photo", "polaroid"):
             art = c.get("art")
