@@ -209,7 +209,7 @@ def build_film(story, work, voice_wav=None):
     film.bed("drone", 0, i0, .7).bed("pulse", s[1], i0, .45).bed("projector", i0, s[5], .8).bed("drone", s[5], D, .8)
     film.cue(.3, "boom", weight=.7).cue(.4, "riser", dur=1.6, gain=.4)
     for i, c in enumerate(cards):
-        t0 = 1.6 if i == 0 else s[i] - .2
+        t0 = .4 if i == 0 else s[i] - .2
         film.cue(t0 + .15, "whoosh").cue(t0 + .35, "paper")
         if c["tag"]: film.cue(s[i] + .25 * sp[i], "keys", n=max(6, len(c["tag"])))
         if i > 0: film.cue(s[i] + .3, "swish")
