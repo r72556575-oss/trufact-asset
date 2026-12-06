@@ -292,7 +292,7 @@ LEARNINGS FROM THIS CHANNEL'S REAL VIEW NUMBERS (apply them):
 {LEARN or 'none yet'}
 
 Return JSON with this exact shape:
-{{"title": "<ENGLISH title (no Devanagari letters), max 70 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
+{{"title": "<HINGLISH title (owner rule 2026-12-06: Hindi written in Roman/English letters, e.g. 'Sirf 120 jawan 40 tanks se kaise bhide?', never Devanagari letters, not pure English), max 70 chars, short and curiosity-driven, exactly ONE emoji: a direct question or a shock with a number or the impossible odds; do not reveal the answer; no @handle, no hashtags, no clickbait lies>",
   "description": "<2-3 Hindi sentences that tease the story and END WITH A QUESTION asking viewers to comment, then at most 2 hashtags (never an @handle)>",
   "pin_comment": "<the BEST pin comment for this video, in Hinglish (Roman script) with 1-2 emojis: one short engaging question about the story that makes viewers answer in the comments (e.g. Haan ya Na, or choose between two options), max 200 chars, no links, no @handle, does not reveal the ending>",
   "tags": ["<10 short tags, mix of Hindi and English>"],
@@ -341,7 +341,7 @@ Rules:
                 s["qid"] = queued["id"]; s["series"] = queued.get("series") or s.get("series") or ""
             if s.get("series"):
                 part = 1 + sum(1 for t_ in hist["topics"] if t_.get("series") == s["series"]); s["part"] = part
-                if "भाग" not in s["title"] and len(s["title"]) + 9 <= 95: s["title"] = f'{s["title"]} (भाग {part})'
+                if "Part" not in s["title"] and "भाग" not in s["title"] and len(s["title"]) + 9 <= 95: s["title"] = f'{s["title"]} (Part {part})'
             s["wiki"] = title
             return s
         except Exception as e:
