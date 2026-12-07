@@ -15,7 +15,7 @@ Channel rules (from the owner's audit, 2026-11-26):
 """
 import os, json, time, asyncio, re, datetime
 import numpy as np
-import generate, doc_video as atlas, english_title, real_photo
+import generate, photo_video as atlas, english_title, real_photo
 
 OUT = generate.OUT
 log = generate.log
@@ -138,7 +138,7 @@ def make_script(hist):
     if os.path.exists(fn):
         log("resume: using the script from the earlier attempt")
         return json.load(open(fn))
-    s = real_photo.attach(english_title.fix(_edit(_orig_make_script(hist)), generate, log), OUT, log)
+    s = atlas.attach(english_title.fix(_edit(_orig_make_script(hist)), generate, log), OUT, log)     # photo-documentary: one 9:16 image per shot
     json.dump(s, open(fn, "w"), ensure_ascii=False)
     return s
 generate.make_script = make_script

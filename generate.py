@@ -9,7 +9,7 @@ import os, sys, json, math, base64, time, random, wave, subprocess, datetime, re
 import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFont, ImageOps
-import doc_video as atlas              # Documentary (evidence board) engine, TechCM 2D animation (empire_engine/)
+import photo_video as atlas            # Photo-documentary engine (owner's reference style 2026-12-08): 9:16 B&W photos, glowing keyword text, zoom, red tint
 
 # ----------------------------------------------------------------------------- config
 SR = 24000
@@ -27,10 +27,11 @@ CHANNEL_ID = "UCHAPwr7m6QRmqvf7sngCPbg"; PIN_COMMENT = ""   # PIN_COMMENT is fil
 PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 15, 0            # video goes public at 15:00 IST (3 PM, owner rule 2026-12-03); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
-NICHE = ("Untold India & Turning Points: little-known stories, turning points and surprises from India's history, geopolitics, science and society "
-         "(for example the 1962 Battle of Rezang La, Operation Polo, Operation Trident 1971, Vikram Sarabhai and ISRO, the Azad Hind Fauj, the 1991 crisis, the Indus Valley). "
-         "Format: 30-35 second high-retention Shorts with a clear hook, fast visual pacing and a strong ending loop. Consistency: ONLY this niche (no random lists of cars or gadgets). "
-         "INDIA ANGLE (owner data 2026-12-04: the channel's best subscriber gains came from India-vs-world and India-power videos): prefer stories that compare India with other countries, show what India did that the world did not expect, or connect a turning point to India today. History is fine when its angle is about India and the world.")
+NICHE = ("Untold India & Turning Points, PHOTO-BIOGRAPHY format (owner's reference video 2026-12-08, a Nelson Mandela short): the life story and turning points of ONE iconic person, "
+         "told as childhood or beginning -> the injustice or problem -> the turning point -> the struggle -> the result. Choose iconic freedom fighters, leaders, reformers and scientists, India FIRST "
+         "(for example Bhagat Singh, Netaji Subhas Chandra Bose, Dr B. R. Ambedkar, Mahatma Gandhi, Chandrashekhar Azad, Rani Lakshmibai, Sardar Patel, Lal Bahadur Shastri, Vikram Sarabhai, A. P. J. Abdul Kalam), "
+         "and only now and then a world leader (Nelson Mandela, Martin Luther King, ...). Also fine: one defining struggle against injustice. "
+         "Format: 30-35 second high-retention Shorts with a clear hook, a new image every 2-3 seconds and a strong ending loop. Consistency: ONLY this niche (no random lists of cars or gadgets).")
 TREND_DAYS = (2, 5)  # owner rule 2026-12-03: weekly mix = 5 of 7 videos from the Untold India niche queue, 2 of 7 (Wed, Sat) trend/date-linked history
 TREND_RULE = ("WEEKLY MIX (owner rule): TODAY IS A TREND/DATE DAY. Pick a story with a real history angle that connects to something in the news right now, or to an anniversary or special day around today's date. Stay inside India / geopolitics history and keep a big, shocking hook (impossible odds, a secret, a reversal, a surprising number). ")
 QUEUE_FILE = "topics_queue.json"          # the first topics, in order; when they are used up Gemini picks new ones in the same niche
@@ -284,8 +285,7 @@ def make_script(hist):
     log("topic:", title, "| extract chars:", len(extract))
     angle_line = (f"SUGGESTED ANGLE FOR THIS VIDEO (from the channel owner; keep every fact true to the source): {queued['angle']}\n" if queued else "")
     series_line = (f"This video belongs to the mini-series: {queued['series']}. Put exactly that text in \"series\".\n" if queued and queued.get("series") else "")
-    prompt = f"""You write a 60-second YouTube Short for the channel {CHANNEL}, niche: Untold India & Turning Points. It is a gripping TRUE story about a little-known turning point of Indian history, geopolitics, science or society. It will be shown as a DOCUMENTARY EVIDENCE BOARD: one camera glides over a board of pinned cards (a silhouette or drawn figure, an official document, a newspaper clipping, a sticky note, a polaroid), red circles and underlines land on key words, red strings connect the cards, a stamp slams down, one sepia silent-film insert shows the key moment, and the closing line contrasts what people believed with what was true. Use real dates, names and numbers from the source only (say 'about' for estimates); never invent numbers, quotes or documents.
-{angle_line}{series_line}Use ONLY facts that are stated in this source text (do not add outside facts). The only exception: approximate latitude and longitude of real places you name, from general geographic knowledge:
+    prompt = f"""You write a 60-second YouTube Short for the channel {CHANNEL}, niche: Untold India & Turning Points. It is the gripping TRUE life-and-turning-points story of ONE iconic freedom fighter, leader, reformer or scientist (or one defining struggle against injustice). It is shown as a PHOTO DOCUMENTARY (owner's reference style, the Nelson Mandela short): a fast sequence of full-frame cinematic documentary photographs (mostly black-and-white, dramatic close-ups of faces, crowds, streets, statues, raised fists), a NEW image every 2-3 seconds with a slow zoom, and on each image one big glowing keyword of 1-3 words (a name, a place, a year or a concept, e.g. 'Nelson Mandela', 'Racial Segregation', '1944 Co-founded'). Story shape: childhood or beginning -> place and year -> the injustice or problem -> the turning point -> the struggle -> the result. Use real dates, names and numbers from the source only (say 'about' for estimates); never invent numbers, quotes or documents.\n{angle_line}{series_line}Use ONLY facts that are stated in this source text (do not add outside facts). The only exception: approximate latitude and longitude of real places you name, from general geographic knowledge:
 {research}
 
 LEARNINGS FROM THIS CHANNEL'S REAL VIEW NUMBERS (apply them):
@@ -297,28 +297,16 @@ Return JSON with this exact shape:
   "pin_comment": "<the BEST pin comment for this video, in Hinglish (Roman script) with 1-2 emojis: one short engaging question about the story that makes viewers answer in the comments (e.g. Haan ya Na, or choose between two options), max 200 chars, no links, no @handle, does not reveal the ending>",
   "tags": ["<10 short tags, mix of Hindi and English>"],
   "series": "<short Hindi series name if the story belongs to a mini-series with the recent videos, else an empty string>",
-  "title_lines": ["<English headline line 1, max 14 characters, e.g. Rezang La's>", "<English headline line 2, max 14 characters, e.g. Last Stand>"],
-  "date_chip": "<UPPER CASE English, max 30 chars: the year and the place, e.g. 1962 * LADAKH>",
-  "year": <integer: year of the key event, BC years negative>, "year_sub": "<UPPER CASE English, max 34 chars: place and date shown under the opening year, e.g. CHUSHUL, LADAKH * 18 NOV>",
-  "board": "<'map' if the places matter (then region is required); otherwise one of: paper (news, politics, economy), dossier (people, science), cork (mystery, investigation), chalk (ancient mystery, puzzle), digital (technology)>",
-  "region": <[lon_min, lat_min, lon_max, lat_max] a box of at least 4 degrees each way around the places, only for board map; otherwise null>,
-  "cards": [ <EXACTLY 7 card objects; card number i is on screen while beat i is spoken> ],
-  "insert": {{"hero_role": "<the side the story follows, exactly one of: soldier archer knight king queen sultan janissary mughal maratha rajput chola british mongol merchant scholar peasant>", "foe_role": "<the other side, same list>", "mood": "<day|dawn|dusk|night|storm>", "setting": "<ottoman|mughal|temple|europe|town>", "intertitle": ["<English line 1, max 22 chars>", "<English line 2, max 22 chars>"]}},
-  "believed": "<English, max 32 chars: what people believed, or the official story>", "truth": "<English, max 24 chars: what was true; the punch, no full stop>",
-  "end_title": "<UPPER CASE English, max 16 chars, the name of the story>",
+  "shots": [ <12 to 14 shot objects in story order; every beat 1-7 gets 1 or 2 shots (beats 1 and 5 get 2); every shot is a different image> ],
   "beats": [ {{"hindi": "...", "english": "..."}} ]}}
 
-Card objects (all card text is plain ASCII English, short, no emojis; never a real person's photo):
-- photo: {{"kind": "photo", "hat": "<fedora|cap|turban or empty>", "art": "<a figure role from the insert list, or empty for an anonymous silhouette>", "tag": "<UPPER CASE label max 20 chars, e.g. MAJOR SHAITAN SINGH>", "place": {{"name": "<real place>", "lat": 0.0, "lon": 0.0}} or null}}
-- polaroid: like photo, plus "caption": "<max 22 chars>".
-- doc: {{"kind": "doc", "title": "<UPPER CASE max 20 chars, e.g. ORDER OF THE DAY>", "date": "<max 14 chars>", "lines": ["<2-3 lines, each max 26 chars>"], "circle": "<1-3 words copied EXACTLY from one of the lines>", "underline": "<words copied EXACTLY from a different line>", "tag": "...", "stamp": "<optional UPPER CASE word max 10 chars>"}}
-- news: {{"kind": "news", "date": "<newspaper name, UPPER CASE max 22 chars>", "headline": "<max 38 chars>", "lines": ["<1-2 lines, each max 28 chars>"], "underline": "<words copied EXACTLY from a line>", "stamp": "<optional>"}}
-- note: {{"kind": "note", "lines": ["<2-3 very short lines, each max 12 chars, e.g. a number or a question: 120 men. / -30 C>"]}}
-Use at least 3 different card kinds, at most 2 stamps in total, put "place" on at most 4 cards and only when board is map. Every number on a card must be in the source.
+Shot objects (all text is plain English, short, no emojis):
+{{"beat": <1-7>, "text": "<the glowing keyword, 1-3 words, max 18 chars: a name, place, year or concept from the story, e.g. Nelson Mandela / Racial Segregation / 1944 Co-founded>", "color": "<yellow, or red for injustice, conflict and struggle moments>", "tense": <true on injustice, conflict or struggle shots, else false>, "real": <true when the image must show the real named person, place or monument, false for generic scenes such as a child, a crowd, a street, raised fists>, "query": "<Wikimedia Commons search words for a REAL portrait-orientation photo of that person or place, e.g. 'Nelson Mandela portrait'; empty when real is false>", "prompt": "<ONE sentence for an AI image generator: a black-and-white documentary photograph, vertical portrait composition, subject, place, era, light, emotion. No text in the image. Never describe a named real person's face: write 'a young man in a 1940s suit' instead>"}}
+The first shot (beat 1) must be the strongest, most emotional picture of the story and carry the keyword of the hook. Use at least 4 shots with real true and a Commons query for the person or place; every other shot is generic.
 
 Rules:
-- RETENTION RULE (owner data: 64.5% of viewers swiped away, only 35.5% stayed): the first SECOND must hold the viewer. Beat 1 must be the single most shocking result or impossible-odds line with a number, e.g. a tiny force against a huge one, or a direct question, in at most 9 Hindi words, and it must tease the outcome without revealing how it ends. Every beat must change the visual and raise a new question, with nothing slow or static. The last beat must loop back to the hook so the viewer replays, and end with a comment question. Total target is about 33 seconds (best retention on this channel came from 29-37 s videos; longer ones lost viewers).\n- INDIA TITLE RULE: the title must name India (or an Indian place/event) and be a direct question or a shock with a number; the story angle should be India vs the world or India's surprising strength, e.g. 'Which country ... and where is India?'.\n- HOOK (beat 1, the first two seconds): open with the most shocking fact, the impossible odds, or a direct question, in at most 12 Hindi words. Never a greeting, never background first. Style example: तेरह नावें... और सामने एक सौ तैंतीस! फिर भी जीत किसकी हुई?
-- SUSPENSE BUILD-UP: beats 2 and 3 raise the stakes and the question 'how can this possibly end well?'; beat 3 ends on a mini-cliffhanger; beat 4 is the turning point; beat 5 is the dramatic moment that plays as the sepia silent-film insert (describe the action, no gore); beat 6 is the result and says the key number out loud; beat 7 calls back to the hook and matches the 'believed' / 'truth' lines. Every beat ends on something that makes the viewer need the next sentence.
+- RETENTION RULE (owner data: 64.5% of viewers swiped away, only 35.5% stayed): the first SECOND must hold the viewer. Beat 1 must be the single most shocking result or impossible-odds line with a number, e.g. a tiny force against a huge one, or a direct question, in at most 9 Hindi words, and it must tease the outcome without revealing how it ends. Every beat must change the visual and raise a new question, with nothing slow or static. The last beat must loop back to the hook so the viewer replays, and end with a comment question. Total target is about 33 seconds (best retention on this channel came from 29-37 s videos; longer ones lost viewers).\n- TITLE RULE: the title must name the iconic person (or India / an Indian place or event) and be a direct question or a shock; do not reveal the answer.\n- HOOK (beat 1, the first two seconds): open with the most shocking fact, the impossible odds, or a direct question, in at most 12 Hindi words. Never a greeting, never background first. Style example: तेरह नावें... और सामने एक सौ तैंतीस! फिर भी जीत किसकी हुई?
+- SUSPENSE BUILD-UP: beats 2 and 3 raise the stakes and the question 'how can this possibly end well?'; beat 3 ends on a mini-cliffhanger; beat 4 is the turning point; beat 5 is the dramatic moment (describe the action, no gore); beat 6 is the result and says the key number out loud; beat 7 calls back to the hook and closes the story. Every beat ends on something that makes the viewer need the next sentence.
 - Exactly 7 beats = 7 short sentences, told as a gripping story: 1 hook, 2 who/where/when, 3 the danger or problem, 4 the turning point, 5 the key moment, 6 the result with the number, 7 a punchy closing line. Name the people and the place. If a detail is only legend, say 'कहा जाता है'. Be neutral and respectful to every community and country, no hatred, no gore.
 - "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari. 9-14 words per beat; total 70-90 Hindi words in all (the narration must fill about 33 seconds). No emojis.
 - "english": a faithful, natural English translation of that beat for captions, max 22 words, numbers as digits.
@@ -330,13 +318,16 @@ Rules:
         try:
             s = json.loads(re.sub(r"^```json|```$", "", text_of(resp).strip(), flags=re.M).strip())
             assert len(s["beats"]) == 7 and all(b["hindi"] and b["english"] for b in s["beats"])
-            cards_ = s.get("cards"); assert isinstance(cards_, list) and len(cards_) == 7 and all(isinstance(c_, dict) for c_ in cards_), "need exactly 7 cards"
-            assert len(set(c_.get("kind") for c_ in cards_)) >= 2, "cards need variety"
-            assert len(s["title_lines"]) == 2 and s.get("date_chip"), "title lines / date chip missing"
-            s["year"] = int(float(s["year"]))
-            s.setdefault("year_sub", ""); s.setdefault("believed", ""); s.setdefault("truth", ""); s.setdefault("end_title", ""); s.setdefault("insert", {}); s.setdefault("series", "")
-            s["seed"] = today.toordinal() % 1000
+            sh_ = s.get("shots"); assert isinstance(sh_, list) and 10 <= len(sh_) <= 16 and all(isinstance(x_, dict) for x_ in sh_), "need 10-16 shots"
+            for x_ in sh_:
+                x_["beat"] = int(float(x_.get("beat", 1))); x_["text"] = " ".join(str(x_.get("text") or "").split())[:22]; x_["tense"] = bool(x_.get("tense")); x_["real"] = bool(x_.get("real"))
+                x_["color"] = x_.get("color") if x_.get("color") in ("yellow", "red") else "yellow"
+                assert 1 <= x_["beat"] <= 7 and x_["text"] and (x_.get("prompt") or x_.get("query")), "bad shot"
+            assert {x_["beat"] for x_ in sh_} == set(range(1, 8)), "every beat 1-7 needs a shot"
+            sh_.sort(key=lambda x_: x_["beat"])
             assert re.search(r"[\u0900-\u097F]", s["beats"][0]["hindi"])
+            s.setdefault("series", "")
+            s["seed"] = today.toordinal() % 1000
             if queued:
                 s["qid"] = queued["id"]; s["series"] = queued.get("series") or s.get("series") or ""
             if s.get("series"):
@@ -363,20 +354,13 @@ def offline_script():
           "At every post the soldiers fought to the last bullet, wave after wave hit them, and legend says no one stepped back.",
           "In this battle 114 soldiers gave their lives, yet the Chushul airstrip stayed with India.",
           "People called it a lost battle, but the truth is this courage saved Chushul."]
-    cards = [{"kind": "photo", "hat": "cap", "tag": "13 KUMAON", "place": {"name": "Chushul", "lat": 33.57, "lon": 78.65}},
-             {"kind": "doc", "title": "ORDER OF THE DAY", "date": "18 NOV 1962", "lines": ["Hold Rezang La", "at 5,000 metres", "No retreat"], "circle": "No retreat", "underline": "Hold Rezang La", "tag": "MAJOR SHAITAN SINGH"},
-             {"kind": "news", "date": "THE FRONTIER TIMES", "headline": "Massive Force Moves Toward Ladakh", "lines": ["Over 1,000 troops reported"], "underline": "Over 1,000 troops", "stamp": "OUTNUMBERED"},
-             {"kind": "note", "lines": ["120 men.", "-30 C."]},
-             {"kind": "polaroid", "art": "soldier", "caption": "C Company, 13 Kumaon", "tag": "CHARLIE COMPANY"},
-             {"kind": "doc", "title": "AFTER ACTION", "date": "FEB 1963", "lines": ["114 fell fighting", "Enemy losses heavy", "Chushul held"], "circle": "Chushul held", "stamp": "HELD"},
-             {"kind": "photo", "art": "king", "tag": "A MEMORIAL"}]
-    return {"title": "रेज़ांग ला: 120 जवान, हज़ार दुश्मन? \U0001F3D4\ufe0f", "description": "रेज़ांग ला की अनसुनी कहानी। आपको क्या लगता है, कमेंट करें। #TruFact #Shorts",
-            "tags": ["rezang la", "1962", "ladakh", "india history"], "series": "भारत के युद्ध-मोड़",
-            "title_lines": ["Rezang La's", "Last Stand"], "date_chip": "1962 * LADAKH", "year": 1962, "year_sub": "CHUSHUL, LADAKH * 18 NOV",
-            "board": "map", "region": [72, 24, 84, 38], "cards": cards,
-            "insert": {"hero_role": "soldier", "foe_role": "soldier", "mood": "storm", "setting": "town", "intertitle": ["Not one man", "stepped back."]},
-            "believed": "A lost battle is a defeat", "truth": "It saved Chushul", "end_title": "REZANG LA",
-            "beats": [{"hindi": h, "english": e} for h, e in zip(H7, E7)], "wiki": "Battle of Rezang La", "seed": 1, "qid": 1}
+    shots = [{"beat": i + 1, "text": t, "color": c, "tense": tn, "real": False, "query": "", "prompt": "black-and-white documentary photograph of soldiers in the snow"}
+             for i, (t, c, tn) in enumerate([("120 Soldiers", "yellow", False), ("Ladakh 1962", "yellow", False), ("1,000 Enemies", "red", True), ("Hold The Post", "red", True),
+                                             ("Last Bullet", "red", True), ("114 Heroes", "yellow", False), ("Chushul Saved", "yellow", False)])]
+    shots.insert(1, dict(shots[0], text="Rezang La", beat=1)); shots.insert(5, dict(shots[4], text="No Retreat", beat=5))
+    return {"title": "Rezang La: 120 jawan, hazaar dushman? \U0001F3D4\ufe0f", "description": "रेज़ांग ला की अनसुनी कहानी। आपको क्या लगता है, कमेंट करें। #TruFact #Shorts",
+            "pin_comment": "Aapko kya lagta hai, ye jeet thi ya haar? \U0001F914", "tags": ["rezang la", "1962", "ladakh", "india history"], "series": "",
+            "shots": shots, "beats": [{"hindi": h, "english": e} for h, e in zip(H7, E7)], "wiki": "Battle of Rezang La", "seed": 1, "qid": 1}
 
 def read_wav(path):
     with wave.open(path) as w:
@@ -570,7 +554,7 @@ def main():
     res = publish(os.path.join(OUT, "short.mp4"), script)
     mv = re.search(r'"(?:id|videoId)"\s*:\s*"([A-Za-z0-9_-]{11})"', res or "")
     hist["topics"].append({"date": str(datetime.date.today()), "title": script["title"], "wiki": script.get("wiki"), "video_id": mv.group(1) if mv else None, "hook": beats[0]["english"],
-                           "beats": [b["english"] for b in script["beats"]], "style": "documentary", "qid": script.get("qid"), "series": script.get("series") or None, "part": script.get("part"),
+                           "beats": [b["english"] for b in script["beats"]], "style": "photo-documentary", "qid": script.get("qid"), "series": script.get("series") or None, "part": script.get("part"),
                            "places": [c_["place"]["name"] for c_ in script.get("cards", []) if isinstance(c_.get("place"), dict) and c_["place"].get("name")]}); hist["topics"] = hist["topics"][-300:]
     json.dump(hist, open(HIST, "w"), indent=1, ensure_ascii=False)
     log("done")
