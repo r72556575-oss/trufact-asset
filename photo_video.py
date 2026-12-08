@@ -16,6 +16,7 @@ Same two entry points as the older engines, so generate.py / run_daily.py need a
 import io, os, re, json, math, random, subprocess, wave, html
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+import edit_fx                    # clean Anton keyword text, newspaper-clipping highlight card, light leak
 import cutout_fx as fx            # cutout characters (background removed), parallax animation, dust, grain, flash on cuts
 
 W, H, FPS = 1080, 1920, 30
@@ -200,6 +201,10 @@ def _wrap(text, size, maxw):
 
 def _text_layer(text, color, k):
     """RGBA picture of the glowing keyword, cropped to its box; returns (image, centre_x, centre_y)"""
+    try:                                                                # owner feedback 2026-12-08: clean font, small glow, article highlight
+        return edit_fx.text_layer(text, color, k)
+    except Exception as e:
+        print("edit_fx text failed, old text style used:", str(e)[:100], flush=True)
     fill, glow = COLORS[color]
     maxw = 880
     for size in range(200, 80, -10):
@@ -294,7 +299,8 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
                 layer = _text_layer(sh["text"], sh["color"], cur) if sh.get("text") else None
                 cutimg = fx.load_cut(sh.get("cut"))
             sh = shots[cur]; dur = max(0.2, sh["t1"] - sh["t0"]); loc = t - sh["t0"]; pr = min(1.0, max(0.0, loc / dur))
-            z = 1.0 + 0.15 * pr if cur % 2 == 0 else 1.15 - 0.15 * pr
+            pe = pr * pr * (3 - 2 * pr)                                 # eased zoom in / zoom out, plus a quick punch-in on every cut
+            z = (1.0 + 0.22 * pe if cur % 2 == 0 else 1.22 - 0.22 * pe) * (1.0 + 0.10 * max(0.0, 1 - loc / 0.25) ** 2)
             bw, bh = base.size[0] / z, base.size[1] / z
             drift = (base.size[0] - bw) * 0.5 * 0.45 * (2 * pr - 1) * (1 if cur % 3 else -1)
             x0 = (base.size[0] - bw) / 2 + drift; y0 = (base.size[1] - bh) / 2
@@ -315,6 +321,8 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
                 else:
                     L = lay
                 fr.paste(L.convert("RGB"), (int(cx - L.size[0] / 2), int(cy - L.size[1] / 2)), L.getchannel("A"))
+            if loc < 0.5:
+                fr = Image.fromarray(edit_fx.light_leak(np.asarray(fr).astype(np.float32), loc, dur, cur).clip(0, 255).astype(np.uint8), "RGB")
             fr = fx.post(fr, t, fi, loc)
             p.stdin.write(fr.tobytes())
         p.stdin.close(); rc = p.wait()
