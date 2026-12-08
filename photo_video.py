@@ -60,7 +60,7 @@ def _save_portrait(im, path):
 
 
 def _ai_image(generate, prompt, path, log):
-    body = {"contents": [{"parts": [{"text": STYLE + prompt}]}],
+    body = {"contents": [{"parts": fx.parts_with_ref(STYLE + prompt)}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
     for model in dict.fromkeys([getattr(generate, "IMG_MODEL", "gemini-2.5-flash-image"), "gemini-2.5-flash-image"]):
         try:
@@ -118,6 +118,7 @@ def attach(s, out_dir, log=_log):
             generate = None; log("  photos: generate.py not importable:", e)
         os.makedirs(out_dir, exist_ok=True)
         used, credits, nai, got = set(), [], 0, []
+        fx.REF["b64"] = None                                            # owner rule 2026-12-08: same face in every AI image of a video
         for i, sh in enumerate(shots):
             path = os.path.join(out_dir, "shot%02d.jpg" % i)
             if os.path.exists(path) and sh.get("img") == path:
@@ -135,6 +136,7 @@ def attach(s, out_dir, log=_log):
                 if ok: break
             if ok:
                 sh["img"] = path; got.append(path)
+                if fx.REF["b64"] is None: fx.set_ref(path, log)           # first picture of the video = face reference for all later AI pictures
             log("  shot %d (%s): %s" % (i, sh.get("text"), sh.get("src") if ok else "no image yet"))
         for i, sh in enumerate(shots):                                  # shots without a picture: reuse another picture of this video, or the dark placeholder
             if not sh.get("img"):
