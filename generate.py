@@ -151,7 +151,8 @@ JOURNAL_FILE, REPORT_FILE = "analysis_log.json", "analysis_latest.md"
 LEARN = ""
 CHANGES_LOG = ("2026-11-29: new niche 'Untold India & Turning Points' (before: war-jugaad and route-map stories), new Documentary evidence-board animation style (before: map / low-poly / cartoon styles), "
                "60-second videos in 9:16. 2026-12-03: videos go public at 16:30 IST (4:30 PM) (before: 15:00 IST). Titles: short, curiosity-driven ENGLISH with one emoji; at most 2 hashtags. "
-                "2026-12-04 (channel analysis): topics lean to India-vs-world / India's power angle; videos 30-35 s; every title names India (or an Indian place/event) and asks a question; NO custom thumbnails (owner rule: do not make or set thumbnails, and never recommend them).")
+                "2026-12-04 (channel analysis): topics lean to India-vs-world / India's power angle; videos 30-35 s; every title names India (or an Indian place/event) and asks a question; NO custom thumbnails (owner rule: do not make or set thumbnails, and never recommend them). "
+               "2026-12-08 (owner target): every video must aim for 10k+ views: pick the most viral, widely-shared India topic (national pride, India vs world, shocking untold fact), a shock or question hook in the first second, fast pacing, and a comment-question ending.")
 
 def load_journal():
     try: return json.load(open(JOURNAL_FILE))
