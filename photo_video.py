@@ -16,6 +16,7 @@ Same two entry points as the older engines, so generate.py / run_daily.py need a
 import io, os, re, json, math, random, subprocess, wave, html
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+import cutout_fx as fx            # cutout characters (background removed), parallax animation, dust, grain, flash on cuts
 
 W, H, FPS = 1080, 1920, 30
 FONT_CANDS = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf",
@@ -140,6 +141,11 @@ def attach(s, out_dir, log=_log):
                     sh["img"] = got[i % len(got)]; sh["src"] = "reuse"
                 else:
                     p = os.path.join(out_dir, "shot%02d.jpg" % i); _placeholder(p, i); sh["img"] = p; sh["src"] = "none"
+        try:                                                            # owner feedback 2026-12-08: cutout (background removed) characters on AI shots
+            ncut = fx.make_cutouts(generate, [x_ for x_ in shots if x_.get("src") == "ai"], out_dir, log) if generate else 0
+            log("cutouts: %d background-removed characters" % ncut)
+        except Exception as e:
+            log("cutout step failed (ignored):", e)
         note = []
         if credits: note.append("Images (Wikimedia Commons): " + "; ".join(credits))
         if nai: note.append("Some images are AI-generated illustrations.")
@@ -171,7 +177,7 @@ def make_story(script, starts, speech, total, brand="TruFact"):
         step = (t1 - t0) / len(group)
         for j, sh in enumerate(group):
             tl.append({"t0": t0 + j * step, "t1": t0 + (j + 1) * step, "img": sh.get("img"), "text": str(sh.get("text") or "").strip()[:22],
-                       "color": sh.get("color") if sh.get("color") in COLORS else "yellow", "tense": bool(sh.get("tense"))})
+                       "color": sh.get("color") if sh.get("color") in COLORS else "yellow", "tense": bool(sh.get("tense")), "cut": sh.get("cut")})
         prev = group[-1]
     tl[0]["t0"] = 0.0
     tl[-1]["t1"] = total
@@ -275,7 +281,7 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
     log("  photo documentary: %d frames, %d shots, %.1f s" % (nfr, len(shots), D))
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     vig = _vignette(); red = Image.new("RGB", (W, H), (205, 25, 25))
-    cur, base, layer = -1, None, None
+    cur, base, layer, cutimg = -1, None, None, None
     try:
         for fi in range(nfr):
             t = fi / FPS
@@ -286,16 +292,21 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
                 cur = si; sh = shots[cur]
                 base = _cover(sh["img"]) if sh.get("img") else _cover("")
                 layer = _text_layer(sh["text"], sh["color"], cur) if sh.get("text") else None
+                cutimg = fx.load_cut(sh.get("cut"))
             sh = shots[cur]; dur = max(0.2, sh["t1"] - sh["t0"]); loc = t - sh["t0"]; pr = min(1.0, max(0.0, loc / dur))
             z = 1.0 + 0.15 * pr if cur % 2 == 0 else 1.15 - 0.15 * pr
             bw, bh = base.size[0] / z, base.size[1] / z
             drift = (base.size[0] - bw) * 0.5 * 0.45 * (2 * pr - 1) * (1 if cur % 3 else -1)
             x0 = (base.size[0] - bw) / 2 + drift; y0 = (base.size[1] - bh) / 2
+            sdx, sdy = fx.camera_shake(t)                              # handheld camera feel
+            x0 = max(0.0, min(base.size[0] - bw, x0 + sdx)); y0 = max(0.0, min(base.size[1] - bh, y0 + sdy))
             fr = base.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + bw, y0 + bh))
             fr = ImageChops.multiply(fr, vig)
             if sh["tense"]:
                 a = 0.08 + (0.30 * (1 - loc / 0.35) if loc < 0.35 else 0.0)
                 fr = Image.blend(fr, red, a)
+            if cutimg is not None:
+                fx.layer(fr, cutimg, loc, dur, cur, t)
             if layer is not None and loc >= 0.04:
                 lay, cx, cy = layer; q = min(1.0, (loc - 0.04) / 0.22); e = 1 - (1 - q) ** 3
                 if q < 1.0:
@@ -304,6 +315,7 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
                 else:
                     L = lay
                 fr.paste(L.convert("RGB"), (int(cx - L.size[0] / 2), int(cy - L.size[1] / 2)), L.getchannel("A"))
+            fr = fx.post(fr, t, fi, loc)
             p.stdin.write(fr.tobytes())
         p.stdin.close(); rc = p.wait()
     except BrokenPipeError:
