@@ -15,6 +15,30 @@ from PIL import Image, ImageFilter, ImageDraw
 
 W, H = 1080, 1920
 MAX_CUTS = int(os.environ.get("MAX_CUTOUTS", "8"))
+REF = {"b64": None}      # reference picture of the main character (first picture of the video): keeps the SAME face in every AI image
+FACE_RULE = ("A REFERENCE PHOTO of the main character is attached. Any person who is the main character in the new image MUST be exactly "
+             "the same person as in the reference photo: identical face, age, skin tone, hair, facial hair and features - NO face change, "
+             "no different look-alike. Take only the identity from the reference, not its background; scene, pose, clothes and camera angle "
+             "follow the description. ")
+
+
+def set_ref(path, log=print):
+    """remember a downsized copy of this picture as the face reference for the following AI images"""
+    try:
+        import base64
+        im = Image.open(path).convert("RGB"); k = 768 / max(im.size)
+        if k < 1: im = im.resize((int(im.size[0] * k), int(im.size[1] * k)), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, "JPEG", quality=90); REF["b64"] = base64.b64encode(b.getvalue()).decode()
+        log("    face reference set from", os.path.basename(path))
+    except Exception as e:
+        log("    face reference failed (ignored):", str(e)[:80])
+
+
+def parts_with_ref(text):
+    parts = [{"text": (FACE_RULE if REF["b64"] else "") + text}]
+    if REF["b64"]:
+        parts.append({"inline_data": {"mime_type": "image/jpeg", "data": REF["b64"]}})
+    return parts
 GREEN_PROMPT = ("Isolated single main subject of this scene, full figure clearly visible, centred, vivid natural colours, "
                 "documentary realism, standing on a PERFECTLY FLAT SOLID PURE GREEN (#00FF00) background, no ground, no shadow, "
                 "no text, no watermark, vertical 9:16. Scene: ")
@@ -75,7 +99,7 @@ def make_cutouts(generate, shots, out_dir, log):
         prompt = str(sh.get("prompt") or sh.get("text") or "")[:500]
         if not prompt:
             continue
-        body = {"contents": [{"parts": [{"text": GREEN_PROMPT + prompt}]}],
+        body = {"contents": [{"parts": parts_with_ref(GREEN_PROMPT + prompt)}],
                 "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "9:16"}}}
         try:
             data, _ = generate.inline_of(generate.gemini(getattr(generate, "IMG_MODEL", "gemini-2.5-flash-image"), body, tries=2))
