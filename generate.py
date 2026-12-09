@@ -24,7 +24,7 @@ IMG_MODEL = os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")
 VOICE = os.environ.get("GEMINI_VOICE", "Puck")           # boy voice
 TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
 CHANNEL_ID = "UCHAPwr7m6QRmqvf7sngCPbg"; PIN_COMMENT = ""   # PIN_COMMENT is filled from script["pin_comment"] in publish()
-PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 16, 30           # video goes public at 16:30 IST (4:30 PM, owner rule 2026-12-08); the workflow still builds and uploads at 03:00 IST
+PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 7, 0            # video goes public at 07:00 IST (7 AM, owner rule 2026-12-10, replaces 16:30); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
 NICHE = ("Untold India & Turning Points, PHOTO-BIOGRAPHY format (owner's reference video 2026-12-08, a Nelson Mandela short): the life story and turning points of ONE iconic person, "
