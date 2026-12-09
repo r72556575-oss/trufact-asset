@@ -337,8 +337,13 @@ def render_video(story, web_dir, work, voice_wav, out_mp4, procs=3, quality=None
 
 # owner order 2026-12-09: every video in the Klickpin reference style (replaces the photo-documentary look above)
 try:
-    import ref_video3d as ref_video   # vintage 3D collage engine (owner skill 2026-12-09)
-    ref_video.install()
+    try:
+        import ref_video_paper3d as ref_video   # Editorial 3D Paper-Cutout engine (owner skill 2026-12-10)
+        ref_video.install()
+    except Exception as _e2:
+        print("paper 3D engine NOT loaded, using vintage 3D collage:", _e2, flush=True)
+        import ref_video3d as ref_video   # vintage 3D collage engine (owner skill 2026-12-09)
+        ref_video.install()
 except Exception as _e:
     print("reference style NOT loaded:", _e, flush=True)
 
