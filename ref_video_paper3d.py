@@ -215,5 +215,5 @@ def install():
     base._paper_frame = _paper_frame3d
     base._card_frame = _card_frame3d
     base._post = _post_lamp
-    pv._bed = _sfx_bed
+    # owner order 2026-12-10: keep the damdar suspense music bed of photo_video._bed (no SFX-only override)
     pv.render_video = render_video
