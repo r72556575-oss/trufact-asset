@@ -3,7 +3,7 @@ chibi peg-doll sprites and props cut out of green-screen AI pictures, smooth nev
 word-synced pop-in labels, lower-third captions, no neon route lines. 9:16, 1080x1920, 30 fps.
 Loaded from photo_video.py (falls back to ref_video_paper3d if this import or install() fails).
 Replaces pv.attach, pv.make_story and pv.render_video (the story prompt in generate.py gives the 12-shot arc below)."""
-import os, io, math, subprocess
+import os, io, math, subprocess, time, json, base64, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 import photo_video as pv
@@ -57,7 +57,7 @@ def _gen(generate, prompt, ratio, log):
                 return Image.open(io.BytesIO(data)).convert("RGB")
             log("    map25d: empty image from", model)
         except Exception as e:
-            log("    map25d: image failed on", model, ":", str(e)[:120])
+            log("    map25d: image failed on", model, ":", str(e)[:300]); time.sleep(12)
     return None
 
 
@@ -122,8 +122,29 @@ def _kind(i, sh):
     return KINDS[i] if 0 <= i < len(KINDS) else "prop"
 
 
+def _push(path, text, log):
+    """write a small diagnostics file into the repo (the workflow's own log step can fail), best effort"""
+    try:
+        tok, repo = os.environ.get("GH_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+        if not tok or not repo: return
+        url = "https://api.github.com/repos/%s/contents/%s" % (repo, path)
+        hd = {"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "User-Agent": "trufact-bot"}
+        sha = None
+        try: sha = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=30))["sha"]
+        except Exception: pass
+        body = {"message": "map25d diagnostics", "content": base64.b64encode(text.encode("utf-8")).decode()}
+        if sha: body["sha"] = sha
+        urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers=hd, method="PUT"), timeout=60)
+    except Exception as e:
+        log("  map25d: diagnostics push failed:", str(e)[:150])
+
+
 def attach(s, out_dir, log=pv._log):
     """one picture per shot: day map plate, night map plate, green-screen sprites and props (keyed to RGBA png)"""
+    _l, lines = log, []
+    def log(*a):
+        lines.append(" ".join(str(x) for x in a)); _l(*a)
+    log("map25d engine ACTIVE (Unseen Tech Style 1)")
     try:
         shots = s.get("shots")
         if not isinstance(shots, list) or not shots:
@@ -167,6 +188,7 @@ def attach(s, out_dir, log=pv._log):
         log("map25d: %d AI pictures of %d shots" % (ngen, len(shots)))
     except Exception as e:
         log("map25d attach failed (ignored):", e)
+    _push("map25d_last.log", "\n".join(lines), _l)
     return s
 
 
