@@ -189,6 +189,11 @@ def attach(s, out_dir, log=pv._log):
     except Exception as e:
         log("map25d attach failed (ignored):", e)
     _push("map25d_last.log", "\n".join(lines), _l)
+    sh_all = s.get("shots") if isinstance(s, dict) else None
+    if isinstance(sh_all, list) and sh_all:
+        n_ai = sum(1 for x in sh_all if isinstance(x, dict) and x.get("src") == "ai")
+        if n_ai < max(1, int(len(sh_all) * 0.75)):
+            raise RuntimeError("map25d: Gemini (Nano Banana) did not generate the pictures (%d of %d). Stopping so that no bad video is uploaded." % (n_ai, len(sh_all)))
     return s
 
 
