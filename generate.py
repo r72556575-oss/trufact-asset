@@ -326,7 +326,25 @@ Rules:
 - Exactly 7 beats = 7 short sentences, told as a gripping story: 1 hook, 2 who/where/when, 3 the danger or problem, 4 the turning point, 5 the key moment, 6 the result with the number, 7 a punchy closing line. Name the people and the place. If a detail is only legend, say 'कहा जाता है'. Be neutral and respectful to every community and country, no hatred, no gore.
 - "hindi": natural spoken Hindi in Devanagari for a young storyteller. Write ALL numbers and years as Hindi words (दो हज़ार, तेईस...). English technical words must be written in Devanagari. 9-14 words per beat; total 70-90 Hindi words in all (the narration must fill about 33 seconds). No emojis.
 - "english": a faithful, natural English translation of that beat for captions, max 22 words, numbers as digits.
-- Be accurate. Never invent facts that are not in the source text."""
+- Be accurate. Never invent facts that are not in the source text.
+
+STYLE 1 OVERRIDE (owner order 2026-12-10, skill Unseen Tech Historical Animation Style 1). HIGHEST PRIORITY: it replaces the FIXED SHOT ARC above, the paper-cutout picture style, and every earlier length and picture-style rule.
+- The video is 60 seconds long: write 140-160 Hindi words in all (20-24 words per beat), still exactly 7 beats. The RETENTION RULE hook and the comment-question ending stay. Beat 1 opens with the most shocking twist or impossible number of the story, then ONE short rewind line such as 'रुकिए, शुरू से समझते हैं।' (use new wording every video) before the story continues in order.
+- TOPIC: pick a story where the weaker side wins by a clever trick that can be shown with physical objects on a map (ships, iron chains, wooden bridges, barrels, baskets, fire, walls, a trap). Never show neon route lines or arrows.
+- The 12 shots keep the beat numbers 1,1,2,3,3,4,4,5,5,6,6,7 but now mean:
+1 PLATE_DAY (beat 1): prompt = the geographic region of the story (for example the Bosphorus and Constantinople), used as the top-down relief map. text = place or year, max 22 chars.
+2 SPRITE (beat 1): the underdog hero as a chibi peg doll. prompt = his costume, helmet and one prop in hand. text = his name or a year.
+3 SPRITE (beat 2): the commander of the big enemy power. prompt = costume and helmet. text = name or army size.
+4 PROP (beat 3): ONE object that shows the problem (a huge iron chain, a fortress wall, a fleet). text = short caption.
+5 SPRITE (beat 3): the hero's clever helper, or the hero thinking. text = the idea in max 4 words.
+6 PROP (beat 4): the first object of the trick (planks, barrels, a basket). text = short caption.
+7 PLATE_NIGHT (beat 4): prompt = the same region as shot 1. text = a time hint such as Night.
+8 PROP (beat 5): the key-moment object (fire boat, flames, a hidden army). text = short caption.
+9 SPRITE (beat 5): the enemy commander shocked. text = what he thinks, max 4 words.
+10 PROP (beat 6): the result object (broken chain, captured gate, flag). text = a number or year.
+11 SPRITE (beat 6): the hero victorious. text = short caption.
+12 PROP (beat 7): the object that calls back to the hook. text = short caption.
+For SPRITE and PROP shots write the prompt as a plain English description of ONLY that character or object (no background, no map, no text). Every picture is generated as a flat cartoon on a green screen or as a map, so never ask for photos. Set real to false and query to an empty string on every shot."""
     last = None
     for attempt in range(3):
         resp = gemini_text({"contents": [{"parts": [{"text": prompt}]}],
