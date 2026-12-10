@@ -47,7 +47,7 @@ def smooth(t):
 
 
 # --------------------------------------------------------------------------------------------------------- images
-def _gen(generate, prompt, ratio, log):
+def _gen_gemini(generate, prompt, ratio, log):
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}}
     for model in dict.fromkeys([getattr(generate, "IMG_MODEL", "gemini-2.5-flash-image"), "gemini-2.5-flash-image"]):
@@ -59,6 +59,40 @@ def _gen(generate, prompt, ratio, log):
         except Exception as e:
             log("    map25d: image failed on", model, ":", str(e)[:300]); time.sleep(12)
     return None
+
+
+SHORT = {
+    "plate_day": "top-down 3D shaded topographic relief map of {p}, parchment tan and olive green terrain, teal water, clean historical strategy map background, empty landscape, no text, no people, no ships",
+    "plate_night": "top-down 3D shaded topographic relief map of {p} at night, moonlit dark blue and grey terrain, deep navy water, clean historical strategy map background, empty landscape, no text, no people",
+    "sprite": "cute 2D chibi peg doll cartoon character, bell shaped pawn body without legs, big round head, black dot eyes, bold ink outline, cel shading, {p}, full body, isolated on a solid flat pure green background, no shadow, no text",
+    "prop": "2D cartoon cel shaded {p}, bold black ink outline, isolated on a solid flat pure green background, no shadow, no text",
+}
+_GEM_OK = [True]
+
+
+def _pollinations(prompt, ratio, log, seed):
+    import urllib.parse
+    w, h = (720, 1280) if ratio == "9:16" else (1024, 1024)
+    url = "https://image.pollinations.ai/prompt/%s?width=%d&height=%d&model=flux&nologo=true&enhance=false&seed=%d" % (urllib.parse.quote(prompt[:900]), w, h, seed)
+    for k in range(3):
+        try:
+            data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=120).read()
+            im = Image.open(io.BytesIO(data)).convert("RGB")
+            if im.width >= 256:
+                return im
+        except Exception as e:
+            log("    map25d: pollinations try %d failed: %s" % (k + 1, str(e)[:160])); time.sleep(10 * (k + 1))
+    return None
+
+
+def _gen(generate, prompt, ratio, log, seed=0, short=None):
+    if generate is not None and _GEM_OK[0]:
+        im = _gen_gemini(generate, prompt, ratio, log)
+        if im is not None:
+            return im
+        _GEM_OK[0] = False
+        log("    map25d: Gemini pictures failed, using Pollinations (FLUX) for the rest of this run")
+    return _pollinations(short or prompt, ratio, log, seed)
 
 
 def key_green(im, maxdim=900):
@@ -122,6 +156,21 @@ def _kind(i, sh):
     return KINDS[i] if 0 <= i < len(KINDS) else "prop"
 
 
+def _sheet(shots):
+    """contact sheet of the generated pictures, so the owner can see them in the repo"""
+    tiles = []
+    for sh in shots[:12]:
+        p = sh.get("img")
+        if p and os.path.exists(p):
+            im = Image.open(p).convert("RGBA"); bg = Image.new("RGBA", im.size, (150, 150, 150, 255)); bg.alpha_composite(im)
+            bg = bg.convert("RGB"); bg.thumbnail((240, 320))
+            t = Image.new("RGB", (240, 320), (40, 40, 40)); t.paste(bg, ((240 - bg.width) // 2, (320 - bg.height) // 2)); tiles.append(t)
+    cols = 6; rows = max(1, (len(tiles) + cols - 1) // cols)
+    sheet = Image.new("RGB", (240 * cols, 320 * rows), (0, 0, 0))
+    for i, t in enumerate(tiles): sheet.paste(t, ((i % cols) * 240, (i // cols) * 320))
+    b = io.BytesIO(); sheet.save(b, "JPEG", quality=80); return b.getvalue()
+
+
 def _push(path, text, log):
     """write a small diagnostics file into the repo (the workflow's own log step can fail), best effort"""
     try:
@@ -132,7 +181,7 @@ def _push(path, text, log):
         sha = None
         try: sha = json.load(urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=30))["sha"]
         except Exception: pass
-        body = {"message": "map25d diagnostics", "content": base64.b64encode(text.encode("utf-8")).decode()}
+        body = {"message": "map25d diagnostics", "content": base64.b64encode(text if isinstance(text, bytes) else text.encode("utf-8")).decode()}
         if sha: body["sha"] = sha
         urllib.request.urlopen(urllib.request.Request(url, data=json.dumps(body).encode(), headers=hd, method="PUT"), timeout=60)
     except Exception as e:
@@ -167,7 +216,7 @@ def attach(s, out_dir, log=pv._log):
             im = None
             if generate:
                 tpl = {"plate_day": PLATE_DAY, "plate_night": PLATE_NIGHT, "sprite": SPRITE, "prop": PROP}[kind]
-                raw = _gen(generate, tpl.format(p=p, d=p), "9:16" if plate else "1:1", log)
+                raw = _gen(generate, tpl.format(p=p, d=p), "9:16" if plate else "1:1", log, i, SHORT[kind].format(p=p[:300]))
                 if raw is not None:
                     if plate:
                         im = _cover(raw)
@@ -188,6 +237,10 @@ def attach(s, out_dir, log=pv._log):
         log("map25d: %d AI pictures of %d shots" % (ngen, len(shots)))
     except Exception as e:
         log("map25d attach failed (ignored):", e)
+    try:
+        _push("map25d_images.jpg", _sheet(s.get("shots") or []), _l)
+    except Exception as e:
+        _l("  map25d: contact sheet failed:", str(e)[:120])
     _push("map25d_last.log", "\n".join(lines), _l)
     sh_all = s.get("shots") if isinstance(s, dict) else None
     if isinstance(sh_all, list) and sh_all:
