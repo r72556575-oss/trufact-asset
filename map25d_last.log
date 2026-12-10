@@ -1,26 +1,35 @@
 map25d engine ACTIVE (Unseen Tech Style 1)
     map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 0 (plate_day, Lahore 1928): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
+    map25d: Gemini pictures failed, using Pollinations (FLUX) for the rest of this run
+  shot 0 (plate_day, Punjab 1928): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
   shot 1 (sprite, Bhagat Singh): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 2 (sprite, James Scott): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 3 (prop, Police Lathi): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 4 (sprite, The Revenge): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 5 (prop, The Pistol): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 6 (plate_night, Night Escape): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 7 (prop, Assembly Bomb): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 8 (sprite, Empire Shaken): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 9 (prop, Prison Bars): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 10 (sprite, Shaheed-e-Azam): fallback
-    map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
-  shot 11 (prop, The Martyr): fallback
-map25d: 0 AI pictures of 12 shots
+    map25d: green key failed on shot 2
+  shot 2 (sprite, British Police): fallback
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 3 (prop, Lathi Charge): fallback
+  shot 4 (sprite, HSRA Vow): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 5 (prop, Motorcycle Ambush): fallback
+  shot 6 (plate_night, Lahore Night): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 7 (prop, Assembly Leaflets): fallback
+  shot 8 (sprite, Empire Shaken): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 9 (prop, Jail Strike): fallback
+  shot 10 (sprite, Age 23): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 11 (prop, Immortal Legend): fallback
+map25d: 5 AI pictures of 12 shots
