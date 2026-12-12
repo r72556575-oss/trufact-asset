@@ -1,37 +1,34 @@
 map25d engine ACTIVE (Unseen Tech Style 1)
     map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
     map25d: Gemini pictures failed, using Pollinations (FLUX) for the rest of this run
+  shot 0 (plate_day, Tangail 1971): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 1 (sprite, 2 Para): fallback
+  shot 2 (sprite, 93rd Brigade): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 3 (prop, Poongli Bridge): fallback
+  shot 4 (sprite, Recce Mission): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 5 (prop, Airdrop): fallback
+  shot 6 (plate_night, Night Drop): ai
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 7 (prop, Bridge Defense): fallback
     map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 0 (plate_day, Punjab 1907): fallback
-  shot 1 (sprite, Bhagat Singh): ai
+  shot 8 (sprite, Cut Off!): fallback
+  shot 9 (prop, 900 Survivors): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 2 (sprite, The Empire): fallback
-    map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 3 (prop, The Lathi Charge): fallback
-  shot 4 (sprite, Justice?): ai
-    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 5 (prop, The Pistol): fallback
-  shot 6 (plate_night, Night of Revenge): ai
-    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 7 (prop, Assembly Bomb): fallback
-  shot 8 (sprite, Empire Shaken): ai
-    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 9 (prop, March 1931): fallback
-  shot 10 (sprite, The Martyr): ai
-    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 11 (prop, Legend Forever): fallback
-map25d: 5 AI pictures of 12 shots
+  shot 10 (sprite, Dhaka Highway): fallback
+  shot 11 (prop, Tangail Victory): ai
+map25d: 6 AI pictures of 12 shots
