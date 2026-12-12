@@ -240,6 +240,7 @@ def wiki_extract(title):
 
 def queue_candidates(hist):
     """topics from topics_queue.json that are not uploaded yet, in order"""
+    return []  # owner niche 2026-12-12: the old biography queue is retired
     try: q = json.load(open(QUEUE_FILE))
     except Exception: return []
     done = {t.get("qid") for t in hist.get("topics", []) if t.get("qid")}
