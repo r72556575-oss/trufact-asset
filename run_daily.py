@@ -144,6 +144,33 @@ def make_script(hist):
 generate.make_script = make_script
 
 # 3. Hindi voice (Gemini TTS): record it once
+def _edit_voice(segs):
+    """voice-editor skill: humanize_voice.py (creator preset, -14 LUFS) on the whole voice, then split back so timing stays identical.
+    Any failure keeps the raw voice, so the daily video is never blocked."""
+    try:
+        import humanize_voice
+        sr = generate.SR
+        gap = np.zeros(int(0.15 * sr), np.float32)
+        full = np.concatenate([np.concatenate([np.asarray(s, np.float32), gap]) for s in segs])
+        raw, ed, back = _p("_voice_raw.wav"), _p("_voice_edit44.wav"), _p("_voice_edit.wav")
+        generate.write_wav(raw, full)
+        humanize_voice.humanize_audio(raw, ed, preset="creator")
+        import subprocess
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", ed, "-ar", str(sr), "-ac", "1", back], check=True)
+        y, _ = generate.read_wav(back)
+        y = np.asarray(y, np.float32)
+        out, pos = [], 0
+        for s in segs:
+            n = len(s)
+            seg = y[pos:pos + n]
+            if len(seg) < n: seg = np.concatenate([seg, np.zeros(n - len(seg), np.float32)])
+            out.append(seg); pos += n + len(gap)
+        log("voice-editor: voice humanized (creator preset, -14 LUFS)")
+        return out
+    except Exception as e:
+        log("voice-editor failed, using the raw voice:", e)
+        return segs
+
 _orig_build_voice = generate.build_voice
 def build_voice(beats):
     fn = _p("voice_segs.npz")
@@ -152,6 +179,7 @@ def build_voice(beats):
         log("resume: using the voice from the earlier attempt")
         return [d["a%d" % i] for i in range(len(d.files))]
     segs = _orig_build_voice(beats)
+    segs = _edit_voice(segs)          # owner rule 2026-12-12: voice-editor skill runs after every voice generation
     np.savez(fn, **{"a%d" % i: s for i, s in enumerate(segs)})
     return segs
 generate.build_voice = build_voice
