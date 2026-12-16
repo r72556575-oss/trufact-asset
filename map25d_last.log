@@ -4,36 +4,37 @@ map25d engine ACTIVE (Unseen Tech Style 1)
     map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 0 (plate_day, Indus Valley 2500 BC): fallback
-  shot 1 (sprite, Harappan Citizen): ai
+  shot 0 (plate_day, Basantar 1971): fallback
+    map25d: green key failed on shot 1
+  shot 1 (sprite, Arun Khetarpal): fallback
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 2 (sprite, Ancient Engineers): fallback
-  shot 3 (prop, Standardized Brick): ai
+  shot 2 (sprite, Sialkot Base): fallback
+  shot 3 (prop, 1600m Minefield): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 4 (sprite, The Waste Problem): fallback
-  shot 5 (prop, Terracotta Pipes): ai
+  shot 4 (sprite, The Trawl Idea): fallback
+  shot 5 (prop, T-55 Mine Trawls): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 6 (plate_night, Night City Layout): fallback
+  shot 6 (plate_night, Night 15 Dec): fallback
     map25d: green key failed on shot 7
-  shot 7 (prop, Ancient Soak Pit): fallback
+  shot 7 (prop, Fierce Clash): fallback
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 8 (sprite, Organic Fertilizer): fallback
+  shot 8 (sprite, Impossible Stand): fallback
     map25d: green key failed on shot 9
-  shot 9 (prop, The Great Bath): fallback
+  shot 9 (prop, 350 Sq Miles): fallback
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 10 (sprite, Clean City Life): fallback
+  shot 10 (sprite, Historic Stand): fallback
     map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 11 (prop, Modern Sanitation): fallback
-map25d: 3 AI pictures of 12 shots
+  shot 11 (prop, Basantar Glory): fallback
+map25d: 2 AI pictures of 12 shots
