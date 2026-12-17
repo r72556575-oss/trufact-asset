@@ -1,38 +1,38 @@
 map25d engine ACTIVE (Unseen Tech Style 1)
     map25d: image failed on gemini-2.5-flash-image : Gemini call failed: gemini-2.5-flash-image
     map25d: Gemini pictures failed, using Pollinations (FLUX) for the rest of this run
-  shot 0 (plate_day, Dacca 1971): ai
+  shot 0 (plate_day, Punjab 1965): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 1 (sprite, Jagjit Singh Aurora): fallback
-    map25d: green key failed on shot 2
-  shot 2 (sprite, A.A.K. Niazi): fallback
+  shot 1 (sprite, Gurbaksh Singh): fallback
+  shot 2 (sprite, Nasir Ahmed Khan): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 3 (prop, War Crisis): fallback
-  shot 4 (sprite, The Master Plan): ai
+  shot 3 (prop, Patton Tanks): fallback
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+  shot 4 (sprite, The Masterplan): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 5 (prop, The Document): fallback
-    map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 6 (plate_night, December Night): fallback
-  shot 7 (prop, Surrender): ai
+  shot 5 (prop, The Swamp Trap): fallback
+  shot 6 (plate_night, Night 8 Sept): ai
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 8 (sprite, No Choice): fallback
-    map25d: pollinations try 1 failed: HTTP Error 503: Service Unavailable
-    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
-    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 9 (prop, 93,000 Personnel): fallback
-  shot 10 (sprite, Victory Day): ai
+  shot 7 (prop, Abdul Hamid): fallback
+    map25d: green key failed on shot 8
+  shot 8 (sprite, Enemy Panic): fallback
     map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
     map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
-  shot 11 (prop, National Pride): fallback
+  shot 9 (prop, 97 Tanks): fallback
+    map25d: green key failed on shot 10
+  shot 10 (sprite, Patton Nagar): fallback
+    map25d: pollinations try 1 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 2 failed: HTTP Error 402: Payment Required
+    map25d: pollinations try 3 failed: HTTP Error 402: Payment Required
+  shot 11 (prop, True Victory): fallback
 map25d: 4 AI pictures of 12 shots
