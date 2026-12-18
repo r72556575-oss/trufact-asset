@@ -26,6 +26,8 @@ TARGET_SEC = float(os.environ.get("TARGET_SEC", "60"))
 CHANNEL_ID = "UCHAPwr7m6QRmqvf7sngCPbg"; PIN_COMMENT = ""   # PIN_COMMENT is filled from script["pin_comment"] in publish()
 PUBLISH_HOUR_IST, PUBLISH_MIN_IST = 8, 30           # video goes public at 08:30 IST (owner rule 2026-12-18, replaces 07:00); the workflow still builds and uploads at 03:00 IST
 CHANNEL = "TruFact"
+if os.environ.get("GITHUB_EVENT_NAME") == "schedule":   # PAUSED 2026-12-19: no old-style video until the 3D-Tech engine is ready (owner decision); manual runs still work
+    print("Scheduled run skipped: waiting for the 3D-Tech engine.", flush=True); sys.exit(0)
 # The owner's channel plan (2026-11-29): niche "Untold India & Turning Points".
 NICHE = ("Untold India & Turning Points, PHOTO-BIOGRAPHY format (owner's reference video 2026-12-08, a Nelson Mandela short): the life story and turning points of ONE iconic person, "
          "told as childhood or beginning -> the injustice or problem -> the turning point -> the struggle -> the result. Choose iconic freedom fighters, leaders, reformers and scientists, India FIRST "
