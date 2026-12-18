@@ -38,7 +38,7 @@ NICHE = ("Untold India & Turning Points, PHOTO-BIOGRAPHY format (owner's referen
 NICHE = ("Daily life in old times: how ordinary people lived in ancient and medieval history (India first, also Rome, Egypt, Mughal era, Indus Valley, Vedic era, medieval Europe, ...). "
          "Each video answers one curious question such as: what did people do from morning to night, what did they eat, how did they tell time, wash, travel, study, work or play without modern things. "
          "Format: 30-40 second high-retention Shorts with a clear hook, a new picture every 2-3 seconds and a strong ending loop. ONLY this niche.")
-NICHE_OVERRIDE = NICHE
+NICHE_OVERRIDE = ('3D-Tech (owner order 2026-12-19): viral India engineering and machines (dams, bridges, tunnels, metro, railways, canals, ports, rockets, temple engineering) explained as a semi-realistic 3D build-up with the Build It Up script. ONE physical structure or machine per video, no people stories. 40-second Shorts.')
 TREND_DAYS = (2, 5)  # owner rule 2026-12-03: weekly mix = 5 of 7 videos from the Untold India niche queue, 2 of 7 (Wed, Sat) trend/date-linked history
 TREND_RULE = ("WEEKLY MIX (owner rule): TODAY IS A TREND/DATE DAY. Pick a story with a real history angle that connects to something in the news right now, or to an anniversary or special day around today's date. Stay inside India / geopolitics history and keep a big, shocking hook (impossible odds, a secret, a reversal, a surprising number). ")
 QUEUE_FILE = "topics_queue.json"          # the first topics, in order; when they are used up Gemini picks new ones in the same niche
@@ -353,7 +353,13 @@ STYLE 1 OVERRIDE (owner order 2026-12-10, skill Unseen Tech Historical Animation
 10 PROP (beat 6): the result object (broken chain, captured gate, flag). text = a number or year.
 11 SPRITE (beat 6): the hero victorious. text = short caption.
 12 PROP (beat 7): the object that calls back to the hook. text = short caption.
-For SPRITE and PROP shots write the prompt as a plain English description of ONLY that character or object (no background, no map, no text). Every picture is generated as a flat cartoon on a green screen or as a map, so never ask for photos. Set real to false and query to an empty string on every shot."""
+For SPRITE and PROP shots write the prompt as a plain English description of ONLY that character or object (no background, no map, no text). Every picture is generated as a flat cartoon on a green screen or as a map, so never ask for photos. Set real to false and query to an empty string on every shot.
+
+STYLE 3 OVERRIDE (owner order 2026-12-19, skill 3D-Tech: Semi-realistic PBR 3D Explainer Shorts, format Build It Up). HIGHEST PRIORITY: it replaces STYLE 1, the FIXED SHOT ARC and every earlier niche, length, topic and picture-style rule.
+- TOPIC: ONE real machine, structure or engineering system of India or about India (dam, bridge, tunnel, metro, railway, canal, temple engineering, rocket, port) that is viral, a source of national pride or a shocking fact: a physical thing that can be built up step by step in 3D. No biography, no daily-life story, no characters.
+- Total 40 seconds: write 120-135 Hindi words in all, still exactly 7 beats, told in second person (आप), present tense, short spoken sentences; every sentence describes something visible and physical.
+- SCRIPT FORMAT Build It Up: beat 1 = hook like 'अगर आपको [goal] चाहिए, तो आप बस [naive try] कर लेंगे...' that the viewer can picture in 2 seconds, with a shocking number or scale; beats 2-6 = a chain of 'लेकिन [visible problem]. तो आप [one physical fix]. अब [result].' with the biggest 'लेकिन' twist at about 75 percent; beat 7 = the payoff 'आपने अभी एक [thing] बना लिया।' that loops back to the hook and ends with a comment question.
+- The 12 shots keep the beat numbers 1,1,2,3,3,4,4,5,5,6,6,7. Each shot is ONE semi-realistic PBR 3D scene or part (real-scale textured machine or structure, HDR sky, soft shadows, reflective water; no people, no cartoon, no text in the picture) that builds up in that order, from the bare problem (shot 1) to the finished structure doing its job (shot 12). prompt = a plain English description of that 3D scene or part only. text = short English caption, max 22 chars (a number, a year or a part name). Set real to false and query to an empty string on every shot."""
     last = None
     for attempt in range(3):
         resp = gemini_text({"contents": [{"parts": [{"text": prompt}]}],
